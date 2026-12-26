@@ -100,6 +100,7 @@ def main(name, output, emoji_test=None):
     )
     if rules:
         addOpenTypeFeaturesFromString(font, "feature ccmp {" + "".join(rules) + "} ccmp;")
+    Path(output).parent.mkdir(parents=True, exist_ok=True)
     font.save(Path(output).with_suffix(".ttf"))
     font.flavor = "woff2"
     font.save(output)
