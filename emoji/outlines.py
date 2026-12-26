@@ -49,7 +49,8 @@ def build(name,parts,wob=.22,vary=.16,reg=(.55,.5)):
             u=unary_union(polys).buffer(-.5).buffer(.75);u=affinity.translate(u,*reg);fills.append((part[1],u))
         elif part[0]=='k':
             hole=unary_union([Polygon([mv(q) for q in pts]).buffer(0) for pts,_ in flat(part[1])]).buffer(part[2])
-            ink=[p for p in getattr(unary_union(ink).difference(hole).buffer(0),'geoms',[]) if p.area>1.5];fills=[(c,u.difference(hole)) for c,u in fills]
+            rest=unary_union(ink).difference(hole).buffer(0)
+            ink=[p for p in getattr(rest,'geoms',[rest]) if p.area>1.5];fills=[(c,u.difference(hole)) for c,u in fills]
         elif part[0]=='d':ink+= [Polygon([mv(q) for q in pts]).buffer(0) for pts,_ in flat(part[1])]
         else:
             for pts,closed in flat(part[1]):
