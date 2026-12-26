@@ -31,6 +31,19 @@ python3 tools/sheet.py sheet.html   # a page to check the drawings by eye
 - Keep what tells emojis apart. The signs for dates and priorities in the Tasks plugin have to differ at a glance.
 - A joined emoji, such as ❤️‍🔥, falls apart when we have both of its parts but not the whole. The build stops and names it.
 
+### Checking a batch
+
+Look at every new drawing at about 100 px and at 18 px, in light and in dark, next to the ones we already have. Fix it if any of these is true:
+
+- A line stops short, pokes out or crosses another by accident. A leftover speck counts too.
+- A wash has slipped so far that it reads as a separate blob or a second outline.
+- Details vanish on one of the two papers. White areas with details on them use `paper`, not `Cwhite`.
+- It looks like something else, such as a violin like a guitar or icicles like a beard.
+- It is not symmetric where it should be, or it is heavier, larger or more detailed than its neighbours.
+- You need the name to know what it is at 18 px.
+
+When a check finds something, look at the older drawings for the same mistake.
+
 The list of emojis in `emoji/emoji-test.txt` comes from [Unicode](https://www.unicode.org/license.txt).
 
 ## License
