@@ -50,6 +50,9 @@ def main(output):
     manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf8"))
     name, version = manifest["name"], manifest["version"]
     check_joined(G, ROOT / "emoji/emoji-test.txt")
+    titles = [title for title, _ in G.values()]
+    if repeated := {t for t in titles if titles.count(t) > 1}:
+        sys.exit("Give these drawings names of their own: " + ", ".join(sorted(repeated)))
     colours = list(PAL)
     empty = TTGlyphPen(None).glyph
     order = [".notdef", "vs16", "zwj"]
