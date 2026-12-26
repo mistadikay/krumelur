@@ -1,5 +1,13 @@
 # Changes
 
+## 0.3.0
+
+746 more emojis, 1,613 in all. The set is now complete, apart from the ones listed below.
+
+- New are people of all kinds, families, sport, clothes, buildings, music, tools, things at home and in the office, clock faces, the zodiac and the remaining signs.
+- 🙌, 🤚, 🥜 and 🪲 are redrawn or repaired.
+- Flags, skin tones and number keys look the way they do on your device. So do signs that are often part of ordinary text, such as ↗ and ™.
+
 ## 0.2.0
 
 278 more emojis, 867 in all: the rest of the faces and hearts, most hands, common signs, and more animals, plants, food, weather and places.
