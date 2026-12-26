@@ -1,5 +1,13 @@
 # Changes
 
+## 0.2.0
+
+278 more emojis, 867 in all: the rest of the faces and hearts, most hands, common signs, and more animals, plants, food, weather and places.
+
+- 🙈 and 🙉 have their nostrils back, and both women in 👩‍❤️‍👩 have two eyes.
+- 💙 is a stronger blue, next to the new 🩵.
+- Number keys, such as 1️⃣, stay the way they look on your device. They are made of ordinary digits, and those belong to your own font.
+
 ## 0.1.0
 
 The first version, with 589 emojis: faces, people and jobs, animals, nature, food, travel, sport, things at home and at work, and the signs the Tasks plugin uses.
