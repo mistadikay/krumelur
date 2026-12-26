@@ -1,0 +1,9 @@
+{
+  "id": "emoji-set-draft",
+  "name": "Emoji set (draft)",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Draws emojis as ink with a soft wash of color, in your notes and across the app.",
+  "author": "Denis Koltsov",
+  "isDesktopOnly": false
+}

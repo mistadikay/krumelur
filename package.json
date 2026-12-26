@@ -1,0 +1,16 @@
+{
+  "name": "emoji-set-draft",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "font": "python3 emoji/build_font.py \"Emoji Set Draft\" build/font.woff2 emoji/emoji-test.txt",
+    "build": "tsc --noEmit && node esbuild.config.mjs",
+    "test": "node --test tests/*.test.ts"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "obsidian": "^1.16.0",
+    "typescript": "^7.1.2"
+  }
+}
