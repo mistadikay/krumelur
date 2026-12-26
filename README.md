@@ -8,7 +8,8 @@ Krumelur is a font, with a small Obsidian plugin that turns it on in your notes,
 
 - **Your notes stay as they are.** Only the look of an emoji changes. Search, copy and paste work as before.
 - **The line follows your text**, in light and dark, in links and headings.
-- **Emojis that are not drawn yet**, such as flags and skin tones, look the way they do on your device.
+- **The set is complete**: all 3,963 emojis in Unicode's list, every flag and skin tone included.
+- **Plain text stays plain.** A 1, a # or a ↗ is only drawn when it is typed as an emoji, such as 1️⃣ or ↗️.
 - **Nothing is downloaded.** The font is part of the plugin.
 
 ## Use it in Obsidian

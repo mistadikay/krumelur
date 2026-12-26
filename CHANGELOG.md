@@ -1,5 +1,13 @@
 # Changes
 
+## 0.4.0
+
+The set is complete: all 3,963 emojis in Unicode's list.
+
+- Every skin tone, also for pairs with two of them, such as 🧑🏻‍🤝‍🧑🏿.
+- Every flag, waving a little. Coats of arms are kept to a few shapes.
+- Number keys, such as 1️⃣, and signs such as ↗️ and ™️. Ordinary digits and signs in your text stay in your own font.
+
 ## 0.3.0
 
 746 more emojis, 1,613 in all. The set is now complete, apart from the ones listed below.
