@@ -32,3 +32,7 @@ python3 tools/sheet.py sheet.html   # a page to check the drawings by eye
 - A joined emoji, such as ❤️‍🔥, falls apart when we have both of its parts but not the whole. The build stops and names it.
 
 The list of emojis in `emoji/emoji-test.txt` comes from [Unicode](https://www.unicode.org/license.txt).
+
+## License
+
+The code is under the [MIT license](LICENSE). The font and the drawings in `emoji/drawings.py` are under the [SIL Open Font License 1.1](emoji/OFL.txt).

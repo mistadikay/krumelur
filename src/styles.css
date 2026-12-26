@@ -1,0 +1,19 @@
+/*! Krumelur font: Copyright 2026 Denis Koltsov, SIL Open Font License 1.1, https://openfontlicense.org */
+@font-face {
+  font-family: "FONT_NAME";
+  src: url("data:font/woff2;base64,FONT_DATA") format("woff2");
+  unicode-range: FONT_RANGES;
+}
+
+@font-palette-values --krumelur-dark {
+  font-family: "FONT_NAME";
+  base-palette: 1;
+}
+
+.theme-dark {
+  font-palette: --krumelur-dark;
+}
+
+.theme-light {
+  font-palette: normal;
+}

@@ -80,7 +80,13 @@ def main(name, output, emoji_test=None):
     builder.setupGlyf(glyphs)
     builder.setupHorizontalMetrics({n: (advance[n], getattr(glyphs[n], "xMin", 0) or 0) for n in order})
     builder.setupHorizontalHeader(ascent=950, descent=-250)
-    builder.setupNameTable({"familyName": name, "styleName": "Regular"})
+    builder.setupNameTable({
+        "familyName": name,
+        "styleName": "Regular",
+        "copyright": "Copyright 2026 Denis Koltsov (https://github.com/mistadikay/krumelur)",
+        "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
+        "licenseInfoURL": "https://openfontlicense.org",
+    })
     builder.setupOS2(sTypoAscender=950, sTypoDescender=-250, usWinAscent=950, usWinDescent=250)
     builder.setupPost()
     font = builder.font
