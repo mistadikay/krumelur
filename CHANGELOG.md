@@ -1,5 +1,15 @@
 # Changes
 
+## 0.4.1
+
+Every flag is redrawn from a reference, because 0.4.0 had some of them wrong.
+
+- Eleven places that borrowed another flag have their own, such as 🇬🇵, 🇷🇪, 🇧🇶 and 🇸🇭.
+- Stars, stripes and points are counted right, among others on 🇺🇸, 🇲🇾, 🇨🇰 and 🇶🇦.
+- Coats of arms, maps and script follow the real shapes, and light and dark blue are no longer mixed up.
+- 🇨🇭 and 🇻🇦 are square.
+- 🏁 keeps its squares in dark mode.
+
 ## 0.4.0
 
 The set is complete: all 3,963 emojis in Unicode's list.
