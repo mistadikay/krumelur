@@ -1,25 +1,25 @@
 # Krumelur
 
-Emojis drawn as one ink line with a soft wash of color. *Krumelur* is Swedish for a squiggle, the kind you draw in the margin.
+*Krumelur* is Swedish for a squiggle, the kind you draw in the margin. These are emojis in that spirit: one ink line and a soft wash of color.
 
 ![The emojis on light and on dark paper](docs/emojis.png)
 
-Krumelur is a font, and an Obsidian plugin that turns the font on. It works with any theme: in your notes, the editor, the file list and the tabs.
+Krumelur is a font, with a small Obsidian plugin that turns it on in your notes, the editor, the file list and the tabs. It works with any theme.
 
-- **Your notes stay as they are.** Only the way an emoji looks changes. Search, copy and paste see the same characters as before.
-- **The line has the color of your text**, so emojis fit light and dark themes, links and headings.
-- **Emojis that are not drawn yet** look the way they do on your device. That includes flags and skin tones.
+- **Your notes stay as they are.** Only the look of an emoji changes. Search, copy and paste work as before.
+- **The line follows your text**, in light and dark, in links and headings.
+- **Emojis that are not drawn yet**, such as flags and skin tones, look the way they do on your device.
 - **Nothing is downloaded.** The font is part of the plugin.
 
 ## Use it in Obsidian
 
-Copy `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/mistadikay/krumelur/releases/latest) into the folder `.obsidian/plugins/krumelur` of your vault. Then reload Obsidian and turn on Krumelur under *Settings → Community plugins*.
+Put `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/mistadikay/krumelur/releases/latest) in `.obsidian/plugins/krumelur` in your vault. Reload Obsidian and turn on Krumelur under **Settings → Community plugins**. There is nothing to set up.
 
-There is nothing to set up. It works well with [Vignette](https://github.com/mistadikay/vignette-theme), a theme that looks like paper.
+If you would like paper to go with the ink, try [Vignette](https://github.com/mistadikay/vignette-theme), our theme for Obsidian.
 
 ## Use the font on a web page
 
-`krumelur-font.zip` in the [latest release](https://github.com/mistadikay/krumelur/releases/latest) has the font as `.woff2` and `.ttf`, and a stylesheet that loads it. Put the stylesheet and the `.woff2` file next to each other, and name Krumelur before your own fonts:
+`krumelur-font.zip` in the [latest release](https://github.com/mistadikay/krumelur/releases/latest) has the font as `.woff2` and `.ttf`, and a stylesheet that loads it. Keep the stylesheet next to the `.woff2` file, and name Krumelur before your own fonts:
 
 ```html
 <link rel="stylesheet" href="Krumelur.css">
@@ -31,11 +31,11 @@ There is nothing to set up. It works well with [Vignette](https://github.com/mis
 </style>
 ```
 
-The stylesheet names the emojis that are drawn, so everything else keeps your own fonts and line height.
+Everything but the drawn emojis keeps your own fonts and line height.
 
 ## How it is made
 
-`emoji/drawings.py` holds every drawing as a few shapes on a 24 by 24 grid. `emoji/outlines.py` gives the line its uneven edge, and `emoji/build_font.py` makes a color font with a light and a dark palette. The plugin puts that font in front of the ones your theme uses. The font has nothing but emojis, so letters and digits do not change.
+Every emoji is a few shapes on a 24 by 24 grid, in `emoji/drawings.py`. `emoji/outlines.py` gives the line its uneven edge, and `emoji/build_font.py` makes a color font with a light and a dark palette. The plugin puts that font in front of your theme's own. It has nothing but emojis, so letters and digits do not change.
 
 ```sh
 pip install -r emoji/requirements.txt
@@ -49,22 +49,23 @@ python3 tools/sheet.py sheet.html   # a page to check the drawings by eye
 ### Drawing a new emoji
 
 - One ink line and one or two washes, no more.
-- Look at it at 16 px, in light and in dark, before anything else. Dense drawings need thinner lines.
-- Keep what tells emojis apart. The signs for dates and priorities in the Tasks plugin have to differ at a glance.
+- Look at it at 16 px first, in light and in dark. Dense drawings need thinner lines.
+- Keep what tells emojis apart. The Tasks plugin's signs for dates and priorities have to differ at a glance.
 - A joined emoji, such as ❤️‍🔥, falls apart when we have both of its parts but not the whole. The build stops and names it.
 
 ### Checking a batch
 
-Look at every new drawing at about 100 px and at 18 px, in light and in dark, next to the ones we already have. Fix it if any of these is true:
+Look at every new drawing at about 100 px and at 18 px, in light and in dark, next to the ones we already have. Fix it if:
 
-- A line stops short, pokes out or crosses another by accident. A leftover speck counts too.
+- A line stops short, pokes out or crosses another by accident, or leaves a speck behind.
 - A wash has slipped so far that it reads as a separate blob or a second outline.
 - Details vanish on one of the two papers. White areas with details on them use `paper`, not `Cwhite`.
-- It looks like something else, such as a violin like a guitar or icicles like a beard.
-- It is not symmetric where it should be, or it is heavier, larger or more detailed than its neighbours.
+- It looks like something else: a violin like a guitar, icicles like a beard.
+- It is crooked where it should be symmetric.
+- It is heavier, larger or more detailed than its neighbours.
 - You need the name to know what it is at 18 px.
 
-When a check finds something, look at the older drawings for the same mistake.
+When you find something, look for the same mistake in the older drawings.
 
 ### Making a release
 
