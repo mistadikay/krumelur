@@ -92,7 +92,7 @@ g('🎬','clapper',F('slate','M3 10H21V20.6H3Z'),F('paper','M2.8 6.4L19.8 2.2L20
 palm='M7.2 13.6L7.2 6.2C7.2 4 9.8 4 9.8 6.2L9.8 4C9.8 1.8 12.6 1.8 12.6 4L12.6 5C12.6 3 15.4 3 15.4 5L15.4 7.4C15.4 5.6 18 5.6 18 7.6L18 15C18 19 15.8 21.6 12.2 21.6C9.4 21.6 7.8 20.4 6.4 18L3.4 13.4C2.4 11.6 4.4 10.4 5.6 11.8Z'
 g('✋','hand',F('sand',palm),S(palm),S('M9.8 6V11',1.4),S('M12.6 5V11',1.4),S('M15.4 7V11.4',1.4))
 g('🙏','thanks',F('sand','M12 2.4C10.6 2.4 10.2 3.4 10 4.8L8.6 11.6L5.4 15.4L8.6 20.4L12 18L15.4 20.4L18.6 15.4L15.4 11.6L14 4.8C13.8 3.4 13.4 2.4 12 2.4Z'),F('blue','M5.4 15.2L2.6 17.6L6 22.4L9.2 19.8ZM18.6 15.2L21.4 17.6L18 22.4L14.8 19.8Z'),S('M12 17.8C10.6 19.4 9.4 20 8.8 20L5.4 15.4C7.2 14 8.2 12.8 8.6 11L10 4.6C10.3 2 12 2 12 4.4Z',1.6),S('M12 17.8C13.4 19.4 14.6 20 15.2 20L18.6 15.4C16.8 14 15.8 12.8 15.4 11L14 4.6C13.7 2 12 2 12 4.4Z',1.6),S('M5.2 15.6L2.8 17.6',1.6),S('M8.6 20.2L6.2 22.2',1.6),S('M18.8 15.6L21.2 17.6',1.6),S('M15.4 20.2L17.8 22.2',1.6))
-g('🤝','handshake',F('blue','M1.8 7L5.4 5.6L7.6 13.4L4 15ZM22.2 7L18.6 5.6L16.4 13.4L20 15Z'),F('sand','M6 7L10.6 6L12 7L14.4 6L18 7L17.4 13L12.4 18.6L6.8 13.4Z'),S('M2 6.6L5.6 5.4L7.6 13L4 14.6',1.6),S('M22 6.6L18.4 5.4L16.4 13L20 14.6',1.6),S('M6.2 7L10.4 6.4L12.4 7.2',1.6),S('M17.8 7L13.8 6.2C12 6.6 10.4 8.4 9.4 10.2C10.8 11.6 12.6 11 13.6 9.6L17 13.2',1.6),S('M7.4 13L11.4 17.6C12.6 18.8 13.8 18.2 13.8 17.2C15 17.6 16 16.6 15.6 15.6C16.6 15.4 17.2 14.4 16.6 13.2',1.6),S('M11.8 14.4L13.8 16.8',1.3))
+g('🤝','handshake',F('blue','M1.8 7L5.4 5.6L7.6 13.4L4 15ZM22.2 7L18.6 5.6L16.4 13.4L20 15Z'),F('sand','M6 7L10.6 6L12 7L14.4 6L18 7L17.4 13L12.4 18.6L6.8 13.4Z'),F('sand2','M18.4 6.8L14 5.8L12.4 6.8L9.4 10.2L11 11.4L13.6 9.6L17.2 13.4Z'),S('M2 6.6L5.6 5.4L7.6 13L4 14.6',1.6),S('M22 6.6L18.4 5.4L16.4 13L20 14.6',1.6),S('M6.2 7L10.4 6.4L12.4 7.2',1.6),S('M17.8 7L13.8 6.2C12 6.6 10.4 8.4 9.4 10.2C10.8 11.6 12.6 11 13.6 9.6L17 13.2',1.6),S('M7.4 13L11.4 17.6C12.6 18.8 13.8 18.2 13.8 17.2C15 17.6 16 16.6 15.6 15.6C16.6 15.4 17.2 14.4 16.6 13.2',1.6),S('M11.8 14.4L13.8 16.8',1.3))
 g('🔢','numbers',F('blue',rr(3,3,18,18,3.6)),S(rr(3,3,18,18,3.6)),S('M7 7.2L8.4 6.2V10.6',1.6),S('M13.8 7.4C14.4 5.8 17.2 5.8 17 7.8C16.8 9 14.8 9.8 13.8 10.8H17.4',1.6),S('M6.6 13.8C8 12.8 9.8 13.4 9.6 14.6C9.5 15.4 8.6 15.6 8 15.6C8.8 15.6 9.8 16 9.8 17C9.8 18.4 7.8 18.8 6.6 17.8',1.6),S('M16.4 18.2V13.4L13.6 16.6H17.8',1.6))
 g('🏁','finish',F('paper','M5 4H20.6V14.4H5Z'),D('M5 4H9V7.5H5ZM12.8 4H16.8V7.5H12.8ZM9 7.5H12.8V11H9ZM16.8 7.5H20.6V11H16.8ZM5 11H9V14.4H5ZM12.8 11H16.8V14.4H12.8Z'),S('M5 4H20.6V14.4H5',1.5),S('M4.6 2.6V21.8'))
 g('❤️\u200d🔥','heart-on-fire',F('clay','M12.4 1.6C13 4.6 16 5.4 18 8.4C20 7.8 20 6.4 19.8 5.2C22.2 8 22.8 11.4 21.4 14.6C19.8 18.4 16.4 21.6 12 22.4C7.6 21.6 4.2 18.4 2.6 14.6C1.4 11 2.2 7.6 4.6 5C4.8 6.6 5.4 7.6 6.6 8C8.4 6.4 11.4 5 12.4 1.6Z'),F('rose','M12 20C8.2 17.4 6.4 15.2 6.4 12.8C6.4 9.6 10.4 9 12 11.8C13.6 9 17.6 9.6 17.6 12.8C17.6 15.2 15.8 17.4 12 20Z'),S('M12.4 1.6C13 4.6 16 5.4 18 8.4C20 7.8 20 6.4 19.8 5.2C22.2 8 22.8 11.4 21.4 14.6C19.8 18.4 16.4 21.6 12 22.4C7.6 21.6 4.2 18.4 2.6 14.6C1.4 11 2.2 7.6 4.6 5C4.8 6.6 5.4 7.6 6.6 8C8.4 6.4 11.4 5 12.4 1.6Z',1.6),S('M12 19.4C8.6 17 7 15.2 7 13C7 10.2 10.6 9.8 12 12.4C13.4 9.8 17 10.2 17 13C17 15.2 15.4 17 12 19.4Z',1.5))
@@ -522,19 +522,21 @@ JOBS={
  '🎤':('singer','rose',lambda:[*V('blue','M17.6 14.4L12.8 20.2L14.2 21.6L20 16.8Z',1.4),*V('slate',ell(19.6,13.4,3.1,3.1),1.5),S('M17.6 11.4L21.6 15.4',1.1)]),
  '💻':('coder','plum',lambda:[*V('slate',rr(8.4,13.8,13.8,8,1.3),1.6),D(circ(15.3,17.8,1.1))]),
  '🎓':('student','slate',lambda:[*V('slate','M10 .6L18 3.8L10 7L2 3.8Z',1.5),S('M17.4 4V9',1.5),S('M7 15.6L10 18.6L13 15.6',1.3)]),
- '🎨':('artist','blue',lambda:[*V('sand',circ(17.4,16.8,5,4.6),1.5),F('rose',circ(15.6,15.2,1.3)),F('blue',circ(19,15.2,1.3)),F('amber',circ(17.2,18.8,1.3)),S(circ(15.8,15.4,1.1),.9),S(circ(19.2,15.4,1.1),.9),S(circ(17.4,19,1.1),.9)]),
+ '🎨':('artist','blue',lambda:[*V('straw',circ(17.4,16.8,5,4.6),1.5),F('rose',circ(15.6,15.2,1.3)),F('blue',circ(19,15.2,1.3)),F('amber',circ(17.2,18.8,1.3)),S(circ(15.8,15.4,1.1),.9),S(circ(19.2,15.4,1.1),.9),S(circ(17.4,19,1.1),.9)]),
  '🔧':('mechanic','blue',lambda:V('slate',fit(wrench,10.4,9.4,.56),1.4)),
  '🔬':('scientist','paper',lambda:[S('M7.6 15L10 18L12.4 15',1.2),*V('moss','M16.4 10.4H20.4V14.2L22.8 19.8Q23.2 21.6 21.6 21.6H15.2Q13.6 21.6 14 19.8L16.4 14.2Z',1.5),K_('M16.8 11H20V13.6H16.8Z',0),F('paper','M16.4 10.4H20.4V15H16.4Z'),S('M15.4 10.4H21.4',1.5)]),
  '🍳':('cook','paper',lambda:[*V('paper','M6.2 6.6V5C3 4.8 3 1.2 6.2 1.4C7.6 -.2 12.4 -.2 13.8 1.4C17 1.2 17 4.8 13.8 5V6.6Z',1.5),D(circ(8.4,17.8,.8)),D(circ(11.6,17.8,.8)),D(circ(8.4,20.4,.8)),D(circ(11.6,20.4,.8))]),
  '✈️':('pilot','blue',lambda:[*V('blue','M4.6 4.6C4.2 2.2 6.8 1 10 1C13.2 1 15.8 2.2 15.4 4.6L14.4 6.8C11.6 6 8.4 6 5.6 6.8Z',1.5),D(circ(10,3.6,.95)),S('M7.4 15L10 18L12.6 15',1.3),S('M10 18V21',1.6)]),
- '⚖️':('judge','slate',lambda:[*V('paper','M7.6 14.6L10 17.4L12.4 14.6L13 19L10 20.4L7 19Z',1.2),*V('sand',fit(hs,10.6,10.2,.54),1.3),*V('slate',fit(hh,10.6,10.2,.54),1.3)]),
- '💼':('office-worker','slate',lambda:[S('M7.4 14.8L10 17.8L12.6 14.8',1.2),D('M9.2 17.4H10.8L11.2 21.4H8.8Z'),S('M15.4 14.6V13.4Q15.4 12.4 16.4 12.4H18.2Q19.2 12.4 19.2 13.4V14.6',1.4),*V('sand',rr(12,14.4,10.6,7.4,1.2),1.5),S('M12.2 17.6H22.4',1.2)]),
+ '⚖️':('judge','slate',lambda:[*V('paper','M7.6 14.6L10 17.4L12.4 14.6L13 19L10 20.4L7 19Z',1.2),*V('straw',fit(hs,10.6,10.2,.54),1.3),*V('slate',fit(hh,10.6,10.2,.54),1.3)]),
+ '💼':('office-worker','slate',lambda:[S('M7.4 14.8L10 17.8L12.6 14.8',1.2),D('M9.2 17.4H10.8L11.2 21.4H8.8Z'),S('M15.4 14.6V13.4Q15.4 12.4 16.4 12.4H18.2Q19.2 12.4 19.2 13.4V14.6',1.4),*V('straw',rr(12,14.4,10.6,7.4,1.2),1.5),S('M12.2 17.6H22.4',1.2)]),
 }
 for who,k,n in(('🧑','p','person'),('👨','m','man'),('👩','w','woman')):
     g(who+'\u200d🚀','astronaut-'+n,*O('paper',ell(11,8.8,8.6,8.2),1.6),*place(small(k,None),2.4,1.6,.86),*V('paper','M1.8 21.8C2 18 5 15.6 11 15.6C17 15.6 20 18 20.2 21.8Z',1.6),*O('rose',rr(6,17.8,3.4,2.4,.4),1.1),S('M13 19H15.8',1.4))
     for thing,(job,shirt,extra) in JOBS.items():g(who+'\u200d'+thing,f'{job}-{n}',*small(k,shirt),*extra())
 g('🧑\u200d🎄','santa',*small('p','rose'),*V('rose','M4.8 5.2C5.4 1.6 9 -.2 13 .8C16.4 1.6 18.4 4.4 18.6 8L15 5.6Z',1.5),*V('Cwhite',rr(3.8,4.2,12.4,2.8,1.4),1.4),*V('Cwhite',circ(18.6,8.6,1.6),1.3))
-duo=lambda a,b,c1,c2,y=4.6,s=.8:[*place(small(a,c1),-1.8,y,s),*place(small(b,c2),9.6,y,s)]
+recolour=lambda parts,**to:[(q[0],to.get(q[1],q[1]),*q[2:]) if q[0]=='f' else q for q in parts]
+second=lambda parts:recolour(parts,sand='sand2',Chair='Chair2')   # so that two people can have two skin tones
+duo=lambda a,b,c1,c2,y=4.6,s=.8:[*place(small(a,c1),-1.8,y,s),*second(place(small(b,c2),9.6,y,s))]
 loved=[K_(small_heart(11.8,3.4,1.3),.2),F('rose',small_heart(11.8,3.4,1.3)),S(small_heart(11.8,3.4,1.3),1.3)]
 for a,b,x,y,n in(('👩','👨','w','m','woman-man'),('👨','👨','m','m','man-man'),('👩','👩','w','w','woman-woman')):g(f'{a}\u200d❤️\u200d{b}','couple-'+n,*duo(x,y,'plum','blue'),*loved)
 g('🧑\u200d🤝\u200d🧑','friends',*duo('p','p','amber','blue',2.6,.86))
@@ -920,7 +922,7 @@ g('🦻','hearing-aid',*O('sand','M5.6 10C5 5.4 8 2.4 12.2 2.4C16.4 2.4 19.2 5.4
 lips=lambda x,y,s:points('M1.8 11.8C4.6 9.6 7.4 6.4 9.4 6.4C10.6 6.4 11.2 7 12 7.6C12.8 7 13.4 6.4 14.6 6.4C16.6 6.4 19.4 9.6 22.2 11.8C19.6 15.6 16 18.6 12 18.6C8 18.6 4.4 15.6 1.8 11.8Z',lambda a,b:(x+(a-12)*s,y+(b-12.4)*s))
 tilted_ops=lambda parts,a,x,y:[tuple(turn(v,a,x,y) if isinstance(v,str) and v[0]=='M' else v for v in q) for q in parts]
 def kissing(a,b):   # the eyes come last, or the second person would cut them away
-    one=tilted_ops(place(small(a,'plum'),-1.4,5,.78),9,6,20);two=tilted_ops(place(small(b,'blue'),9.8,5,.78),-9,18,20)
+    one=tilted_ops(place(small(a,'plum'),-1.4,5,.78),9,6,20);two=second(tilted_ops(place(small(b,'blue'),9.8,5,.78),-9,18,20))
     return[*one[:-2],*two[:-2],*V('Cred',lips(12,3.4,.36),1.1),*one[-2:],*two[-2:]]
 g('💑','couple',*duo('p','p','plum','blue'),*loved);g('💏','kiss-couple',*kissing('p','p'))
 for a,b,x,y,n in(('👩','👨','w','m','woman-man'),('👨','👨','m','m','man-man'),('👩','👩','w','w','woman-woman')):g(f'{a}\u200d❤️\u200d💋\u200d{b}','kiss-'+n,*kissing(x,y))
@@ -1604,7 +1606,6 @@ THREE=(('p','','person'),('m',ZWJ+'♂️','man'),('w',ZWJ+'♀️','woman'))
 def three(ch,name,draw,kinds='pmw'):
     for k,tail,who in THREE:
         if k in kinds:g(ch+tail,name+'-'+who,*draw(k))
-recolour=lambda parts,**to:[(q[0],to.get(q[1],q[1]),*q[2:]) if q[0]=='f' else q for q in parts]
 mid=lambda k,shirt:place(small(k,shirt),2,0)   # the small person in the middle
 # signs that take part in joined emojis: ink only, so they also pass as text
 g('♀️','female',S(circ(12,8.4,5.4),2.2),S('M12 14V22',2.2),S('M8 18.2H16',2.2))
@@ -1629,6 +1630,7 @@ for ch,k,who in WHO:
     g(ch+ZWJ+'🦰','red-haired-'+who,*recolour(BIG[k],Chair='Corange'));g(ch+ZWJ+'🦱','curly-'+who,*curly(k))
     g(ch+ZWJ+'🦳','white-haired-'+who,*recolour(BIG[k],Chair='Cwhite'));g(ch+ZWJ+'🦲','bald-'+who,*bald(k))
 wig='M12 3.4C6 3.4 3 7.6 3 12.6V19.4H7.4C7 15.6 7.6 12.4 11 9.4C13.4 12.4 16 13 17 13.4L16.6 19.4H21V12.6C21 7.6 18 3.4 12 3.4Z'
+for i,tone in enumerate('🏻🏼🏽🏾🏿',1):g(tone,f'skin-tone-{i}',*O(f'tone{i}',rr(4,4,16,16,3.4)))
 g('🦰','red-hair',*O('Corange',wig));g('🦳','white-hair',*O('Cwhite',wig))
 g('🦱','curly-hair',*O('Chair',joined(curls([(5,16),(4.6,12.4),(5.8,8.8),(8.6,6.2),(12,5.4),(15.4,6.2),(18.2,8.8),(19.4,12.4),(19,16)],3.1))))
 g('🦲','no-hair',*O('sand','M3.4 19.4C3.4 9 6.6 4 12 4C17.4 4 20.6 9 20.6 19.4Z'),S('M7.6 11C8.4 8.6 9.8 7.4 12 7.2',1.5))
@@ -1668,7 +1670,7 @@ cog=lambda x,y,r:[*V('slate',move(petals(8,r,1.32),x-12,y-12),1.4),K_(ell(x,y,r*
 MORE={
  '⚕️':('health-worker','paper',lambda:[S('M7 14.8C7 19 13 19 13 14.8',1.4),D(ell(10,19.2,1.3,1.3)),*V('Cred','M17.6 12.2L20.8 12.2L20.8 14.8L23.2 14.8L23.2 18L20.8 18L20.8 20.6L17.6 20.6L17.6 18L15.2 18L15.2 14.8L17.6 14.8Z',1.5)]),
  '🏫':('teacher','amber',lambda:[*V('Cgreen','M12 11.6L23 11.6L23 21L12 21Z',1.7),S('M14.4 14.8L20 14.8',1.4),S('M14.4 17.8L18 17.8',1.4)]),
- '🌾':('farmer','Cblue',lambda:[S('M6.6 15L6.6 21',1.4),S('M13.4 15L13.4 21',1.4),*V('sand','M.8 6.6C3 5.4 5 5.4 5.6 4.4C6 .4 14 .4 14.4 4.4C15 5.4 17 5.4 19.2 6.6C14 8.4 6 8.4 .8 6.6Z',1.5),S('M5.8 4.8L14.2 4.8',1.2),K_(tube(5,(20.4,12),(20.4,20)),.2),*wheat_ear(20.4,11.2)]),
+ '🌾':('farmer','Cblue',lambda:[S('M6.6 15L6.6 21',1.4),S('M13.4 15L13.4 21',1.4),*V('straw','M.8 6.6C3 5.4 5 5.4 5.6 4.4C6 .4 14 .4 14.4 4.4C15 5.4 17 5.4 19.2 6.6C14 8.4 6 8.4 .8 6.6Z',1.5),S('M5.8 4.8L14.2 4.8',1.2),K_(tube(5,(20.4,12),(20.4,20)),.2),*wheat_ear(20.4,11.2)]),
  '🏭':('factory-worker','Corange',lambda:[*V('blue',tube(3.4,(7.6,5),(12.4,5)),1.3),S('M10 3.6L10 6.4',1.1),*cog(18.8,16.6,4)]),
  '🚒':('firefighter','Cpatch',lambda:[*V('Cred','M2 7C4 6.4 4.4 5.6 4.6 4.2C5.4 -.4 14.6 -.4 15.4 4.2C15.6 5.6 16 6.4 18 7L18 8L2 8Z',1.5),*V('amber',ell(10,4.2,1.5,1.9),1.2),F('Cyellow','M3 17.4L17.2 17.4L18 19.8L2.2 19.8Z'),S('M3 17.4L17 17.4',1.1),S('M2.2 19.8L17.8 19.8',1.1)]),
 }
@@ -1676,7 +1678,7 @@ for who,k,n in WHO:
     for thing,(job,shirt,extra) in MORE.items():g(who+ZWJ+thing,f'{job}-{n}',*small(k,shirt),*extra())
 badge=lambda x,y,r,c='amber',w=1.1:V(c,star5(x,y,r,.5),w)
 three('👮','police',lambda k:[*mid(k,'Cblue'),*V('Cblue','M4.8 4.8C3.6 2 7 .8 12 .8C17 .8 20.4 2 19.2 4.8L17.2 7.4C14 6.4 10 6.4 6.8 7.4Z',1.5),*badge(12,3.8,2),*badge(15.8,18.4,1.9),S('M9.4 15L12 17.6L14.6 15',1.3)])
-three('🕵️','detective',lambda k:[*small(k,'sand'),S('M7 15L10 19L13 15',1.4),*V('Cbrown','M1.6 6.4C4 6 5 5.4 5.4 4.2C6 .6 8.4 .4 10 1.2C11.6 .4 14 .6 14.6 4.2C15 5.4 16 6 18.4 6.4C15 8.4 5 8.4 1.6 6.4Z',1.5),S('M5.6 4.8C8 5.8 12 5.8 14.4 4.8',1.2),K_(tube(3.4,(17,17.8),(14.6,21)),0),S('M17.2 17.6L14.8 20.8',2.2),*V('blue',ell(19,14.6,3.2,3.2),1.6)])
+three('🕵️','detective',lambda k:[*small(k,'straw'),S('M7 15L10 19L13 15',1.4),*V('Cbrown','M1.6 6.4C4 6 5 5.4 5.4 4.2C6 .6 8.4 .4 10 1.2C11.6 .4 14 .6 14.6 4.2C15 5.4 16 6 18.4 6.4C15 8.4 5 8.4 1.6 6.4Z',1.5),S('M5.6 4.8C8 5.8 12 5.8 14.4 4.8',1.2),K_(tube(3.4,(17,17.8),(14.6,21)),0),S('M17.2 17.6L14.8 20.8',2.2),*V('blue',ell(19,14.6,3.2,3.2),1.6)])
 three('💂','guard',lambda k:[*place(small(k,'Cred'),3.4,3.4,.86),*V('Cpatch','M6.6 10.4C4.4 3.6 7.4 .8 12 .8C16.6 .8 19.6 3.6 17.4 10.4C15 8.8 9 8.8 6.6 10.4Z',1.6),D(ell(12,18,.8,.8)),D(ell(12,20.6,.8,.8))])
 g('🥷','ninja',S('M19.4 4.6L4.8 21',1.6),*O('Cbrown',tube(2.2,(18.4,5.8),(21,2.8)),1.4),*V('Cpatch','M3.6 21.6C3.8 16.8 7 14.4 12 14.4C17 14.4 20.2 16.8 20.4 21.6Z',1.6),*V('Cpatch',ell(12,8.2,5.6,6.2),1.6),*V('sand',tube(3.8,(9.4,7.8),(14.6,7.8)),1.3),D(ell(10,7.8,.8,1)),D(ell(14,7.8,.8,1)),S('M8 14.6L12 18L16 14.6',1.3))
 three('👷','construction-worker',lambda k:[*mid(k,'Corange'),F('Cyellow','M7.4 15L9.4 14.6L9.4 21L7 21Z'),F('Cyellow','M16.6 15L14.6 14.6L14.6 21L17 21Z'),S('M9.4 14.8L9.4 21.4',1.2),S('M14.6 14.8L14.6 21.4',1.2),*V('Cyellow','M4 7.4C4.4 7 5.4 6.8 5.8 6C6.2 -.6 17.8 -.6 18.2 6C18.6 6.8 19.6 7 20 7.4C15 8.6 9 8.6 4 7.4Z',1.5),S('M12 1.4L12 4.8',2)])
@@ -1716,7 +1718,7 @@ three('🧙','mage',mage)
 fairy_wing='M8.6 13.4C3 14.6 .6 10.6 1.4 4.6C5 4.6 8.8 8 9.6 12Z'
 three('🧚','fairy',lambda k:[*O('Csky',fairy_wing,1.5),*O('Csky',mirror(fairy_wing),1.5),*O('Csky','M8 14.6C4 14.4 2 17 2.4 20.4C6 20.4 8.4 18.4 9 15.6Z',1.4),*O('Csky',mirror('M8 14.6C4 14.4 2 17 2.4 20.4C6 20.4 8.4 18.4 9 15.6Z'),1.4),*place(small(k,'Cgreen'),4,2.4,.8),*V('Cpink',ell(8.8,4.6,1.4,1.4),1.1)])
 fang='M10.8 11.4L13.2 11.4'
-three('🧛','vampire',lambda k:[*O('Cred','M4.4 9.6L8.4 14.6L15.6 14.6L19.6 9.6L21.4 21.6L2.6 21.6Z',1.6),*recolour(mid(k,'Cpatch'),sand='Cpale',Chair='Cpatch'),*V('paper','M10 14.6L12 17.4L14 14.6Z',1.2),S(fang,1),S('M11 11.4L11 12.6',1),S('M13 11.4L13 12.6',1)])
+three('🧛','vampire',lambda k:[*O('Cred','M4.4 9.6L8.4 14.6L15.6 14.6L19.6 9.6L21.4 21.6L2.6 21.6Z',1.6),*recolour(mid(k,'Cpatch'),sand='ashen',Chair='Cpatch'),*V('paper','M10 14.6L12 17.4L14 14.6Z',1.2),S(fang,1),S('M11 11.4L11 12.6',1),S('M13 11.4L13 12.6',1)])
 def mer(k):
     top=[] if k!='w' else V('Cpurple','M8.6 9.8L14.4 9.8L14 12L9 12Z',1.2)
     return figure_(k,11.4,4.6,*O('sand',tube(2.2,(9,9.6),(5.6,12.6),(7.4,15.4)),1.3),*O('sand',tube(2.2,(14,9.6),(17.4,12),(16.6,14.6)),1.3),*V('sand',tube(4.6,(11.4,9.8),(11.4,13)),1.4),*top,*V('Cgreen','M8.6 13.2L14.4 13.2C15.4 17 13.6 19.4 16.6 19.6C18 19.6 18.6 18.4 18.8 17L22.4 15.6C22.8 18.6 21.4 22 17 22C10.6 22.2 7.6 18 8.6 13.2Z',1.5),S('M10 16.4C11.2 17.2 12.6 17.2 13.6 16.4',1.1))
@@ -1760,7 +1762,7 @@ g('💃','dancing-woman',*fig('w',11.4,4.4,*O('sand',tube(2.4,(10.6,18),(9.6,21.
 g('🕺','dancing-man',*fig('m',11.4,4.6,*O('Cpurple',tube(3,(11,14),(7.4,17),(8.4,21.4)),1.4),*O('Cpurple',tube(3,(13,14),(17,16.8),(17.4,21.4)),1.4),*O('Cpurple',tube(2.6,(13.8,10),(17.8,7),(20,2.8)),1.4),*V('Cpurple',tube(5,(11.8,9.8),(12,13.8)),1.5),*V('Cpurple',tube(2.6,(9.8,10),(5.4,11.8),(8.8,14.4)),1.4)))
 g('🕴️','levitating-suit',*fig('m',12,5.6,*O('Cpatch',tube(3,(10.8,14),(11,19.4)),1.4),*O('Cpatch',tube(3,(13.2,14),(13,19.4)),1.4),*V('Cpatch',tube(6,(12,11),(12,14.4)),1.5),*V('paper','M10.8 8.4L13.2 8.4L12 12Z',1.1)),*V('Cpatch','M7 4.2C8.6 4 9 3.6 9.2 2.8C9.6 .4 14.4 .4 14.8 2.8C15 3.6 15.4 4 17 4.2C14 5.4 10 5.4 7 4.2Z',1.4),S('M7.4 22.4L16.6 22.4',1.8))
 bunny=lambda k,c:[*O('Cpale',tube(2.6,(8,3),(6.8,-2.4)),1.4),*O('Cpale',tube(2.6,(12,3),(13.2,-2.4)),1.4),*small(k,c)]
-three('👯','bunny-ears',lambda k:[*place(bunny(k,'Cpatch'),-1.8,4.6,.8),*place(bunny(k,'Cpink'),9.6,4.6,.8)])
+three('👯','bunny-ears',lambda k:[*place(bunny(k,'Cpatch'),-1.8,4.6,.8),*second(place(bunny(k,'Cpink'),9.6,4.6,.8))])
 three('🧗','climbing',lambda k:[*O('slate','M15.6 22.4L14.6 17.6L17.2 13L16 8.4L18.6 1.8L22.8 1.8L22.8 22.4Z',1.6),*fig(k,8.8,5.2,*O('sand',tube(2.4,(10,10.4),(13.6,8),(16.6,4)),1.3),*O('plum',tube(3,(8.8,15),(12.6,14.8),(14.6,17.6)),1.4),*V('plum',tube(3,(8,15),(6.8,19),(12.6,21)),1.4),*V('Corange',tube(5,(9,10.4),(8.6,14.6)),1.5),*V('sand',tube(2.4,(10.2,11),(14.6,11.8)),1.3))])
 three('🧘','meditating',lambda k:fig(k,12,5,*G['🧘'][1][:-6]),'mw')
 g('🧘','meditating-person',*fig('p',12,5,*G['🧘'][1][:-6]))
@@ -1782,7 +1784,7 @@ three('🚵','mountain-biking',lambda k:[*O('moss','M1 14.6L23 21L23 23L1 23Z',1
 def star_pose(k,c):return fig(k,12,4.6,*O('sand',tube(2.4,(10.4,10),(4.8,4.4)),1.3),*O('sand',tube(2.4,(13.6,10),(19.2,4.4)),1.3),*O('plum',tube(3,(11,14),(6,20.6)),1.4),*O('plum',tube(3,(13,14),(18.6,20)),1.4),*V(c,tube(5,(12,9.8),(12,13.6)),1.5))
 three('🤸','cartwheel',lambda k:tilted_ops(star_pose(k,'Corange'),158,12,12.4))
 def wrestler(k,c):return fig(k,6.8,6.6,*O('sand',tube(2.8,(4,16),(2.6,21.2)),1.4),*O('sand',tube(2.8,(6,16),(9.4,18),(8.4,21.4)),1.4),*V(c,tube(5,(6.2,11.6),(4.8,15.2)),1.5),*V('sand',tube(2.4,(7,12),(11.6,10.4)),1.3))
-three('🤼','wrestling',lambda k:[*wrestler(k,'Cred'),*flipped(wrestler(k,'Cblue')),*V('sand',tube(2.4,(9.4,11.4),(13.4,12.4)),1.3)])
+three('🤼','wrestling',lambda k:[*wrestler(k,'Cred'),*second(flipped(wrestler(k,'Cblue'))),*V('sand',tube(2.4,(9.4,11.4),(13.4,12.4)),1.3)])
 three('🤽','water-polo',lambda k:[*fig(k,10.4,8.6,*O('sand',tube(2.4,(13,14.4),(17.4,12),(17.6,7)),1.3),*V('Cblue',tube(5.4,(10.4,14),(10.4,17)),1.5),*V('sand',tube(2.4,(8.4,14),(4,15.4)),1.3)),*V('Cyellow',ell(18.4,4.2,2.8,2.8),1.5),S('M16.2 3.4C17.8 4.4 19.4 4.4 20.6 3.2',1.1),*water])
 three('🤾','handball',lambda k:[*fig(k,11,5.6,*O('sand',tube(2.4,(13.4,10.8),(17.6,9.4),(18.4,6)),1.3),*O('sand',tube(2.8,(13,15.6),(17,16.4),(20.6,19)),1.4),*O('sand',tube(2.8,(11.6,15.6),(8,17),(8.8,21.4)),1.4),*V('Cblue',tube(4.6,(12.2,14.4),(12,15.4)),1.4),*V('Cred',tube(5,(11.6,10.8),(12,14)),1.5),*V('sand',tube(2.4,(10.2,11.4),(5.8,13.2),(3.6,10.8)),1.3)),*V('Cyellow',ell(19.2,3.6,2.4,2.4),1.4)])
 three('🤹','juggling',lambda k:[*place(small(k,'Cpurple'),4,4.6,.8),*V('Cpurple',tube(2.8,(6.4,19.6),(3.6,15.4)),1.4),*V('Cpurple',tube(2.8,(17.6,19.6),(20.4,15.4)),1.4),*V('sand',ell(3.4,13,1.7,1.7),1.3),*V('sand',ell(20.6,13,1.7,1.7),1.3),*V('Cred',ell(4,6.4,1.8,1.8),1.3),*V('Cyellow',ell(12,2.6,1.8,1.8),1.3),*V('Cblue',ell(20,6.4,1.8,1.8),1.3)])
@@ -1805,7 +1807,7 @@ g('🏂','snowboarder',*O('Cgreen',tube(2.4,(10.2,10),(5.2,10.6)),1.3),*O('Cgree
 # --- seventh batch: couples and families
 def hand_in_hand(a,b):
     one=lambda k,c,c2:fig(k,6.8,4.8,*O(c2,tube(2.8,(5.5,14.4),(5.2,21.2)),1.4),*O(c2,tube(2.8,(8.2,14.4),(8.5,21.2)),1.4),*O('sand',tube(2.2,(4.6,10.4),(2.4,15.6)),1.2),*O('sand',tube(2.2,(9,10.4),(12,15.4)),1.2),*V(c,tube(4.6,(6.8,10),(6.8,14)),1.5))
-    return[*one(a,'rose','plum'),*flipped(one(b,'blue','slate'))]
+    return[*one(a,'rose','plum'),*second(flipped(one(b,'blue','slate')))]
 g('👭','women-holding-hands',*hand_in_hand('w','w'));g('👫','woman-and-man-holding-hands',*hand_in_hand('w','m'));g('👬','men-holding-hands',*hand_in_hand('m','m'))
 KID={'b':('m','moss'),'g':('w','Cpink'),'c':('p','amber')}
 thinner=lambda parts,k:[(q[0],q[1],q[2]*k,*q[3:]) if q[0]=='s' else q for q in parts]
@@ -1835,9 +1837,70 @@ g('🦼','motorized-wheelchair',S('M19.8 2.6L18 13',2.4),*O('Cblue','M6.6 11L18.
 g('🦬','bison',S('M20.8 11.4C22.4 12.6 22.2 15 22 17',1.5),*O('Cbrown','M4 10C5 5.6 9 3.4 12.6 5C15 6 16.4 8.6 18.6 9C20.6 9.4 21.2 10.6 21.2 13L20.8 21.4H18.2L17.4 17H12L11 21.4H8L7.4 17Z'),*V('Chair','M3 9.4C5 6.6 10 6.6 11.6 10C12.6 13 11 16 8.8 17.4L7.4 19.6L6 17.2C3.2 16 1.6 12.4 3 9.4Z',1.6),S('M3.4 9.6C1.4 9 1.2 7.2 2 5.8',1.7),S('M9.4 8.6C11.4 8.4 11.8 6.8 11.2 5.4',1.7),D(ell(4.8,11.8,.7,.8)),D(ell(8.2,11.8,.7,.8)))
 g('🐕\u200d🦺','service-dog',*G['🐕'][1],*V('Corange','M11.4 9.8C13.6 10.4 15.6 10 17.4 10.6L17 17.2C15 17.6 13 17.6 11.2 17.2Z',1.5),S('M11.4 13.6L17 13.8',1.3))
 
+# --- characters that notes also use as plain text: number keys, arrows and signs
+LETTERS.update({
+ '2':'M.3 1.4C.6 -.5 3.8 -.4 3.7 1.7C3.6 3.2 1.4 4.4 .3 6L3.9 6','3':'M.4 .7C1.4 -.4 3.6 -.2 3.6 1.4C3.6 2.6 2.4 2.9 1.5 2.9C2.6 2.9 3.8 3.2 3.8 4.5C3.8 6.4 1.2 6.5 .2 5.2',
+ '4':'M2.9 6L2.9 0L.2 4.2L3.9 4.2','5':'M3.5 0L.8 0L.5 2.7C1.8 1.9 3.8 2.3 3.8 4.1C3.8 6.2 1.4 6.5 .2 5.3','6':'M3.2 .2C1.4 .4 .3 2.2 .3 4.1C.3 6.7 3.8 6.6 3.8 4.2C3.8 2.1 .9 2 .4 3.8',
+ '7':'M.2 0L3.8 0C2.6 1.8 1.7 3.8 1.5 6','9':'M.8 5.8C2.6 5.6 3.7 3.8 3.7 1.9C3.7 -.7 .2 -.6 .2 1.8C.2 3.9 3.1 4 3.6 2.2',
+ '#':'M1.4 .2L.9 5.8M3.1 .2L2.6 5.8M.1 2L4 2M0 4L3.9 4','*':'M2 .8L2 5.2M.1 1.9L3.9 4.1M3.9 1.9L.1 4.1',
+ 'I':'M.8 0L3.2 0M2 0L2 6M.8 6L3.2 6','J':'M3.4 0L3.4 4.2C3.4 6.6 .4 6.6 .3 4.4','Q':'M2 0C.6 0 0 1.2 0 3C0 4.8 .6 6 2 6C3.4 6 4 4.8 4 3C4 1.2 3.4 0 2 0ZM2.5 4.3L4.1 6.4',
+ 'X':'M.2 0L3.8 6M3.8 0L.2 6','Y':'M.1 0L2 3L2 6M3.9 0L2 3','Z':'M.2 0L3.8 0L.2 6L3.8 6'})
+letter_of=lambda c:chr(0x1f1e6+ord(c)-ord('a'))   # the 26 characters that country flags are typed with
+for ch,n in zip('0123456789#*',('zero','one','two','three','four','five','six','seven','eight','nine','hash','asterisk')):
+    g(ch+'\ufe0f','digit-'+n,*word(ch,12,12,2.4,0,2.6))   # what the font needs to recognise the key
+    g(ch+'\ufe0f\u20e3','key-'+n,*box('blue'),*word(ch,11.6 if ch=='1' else 12,12,1.75,0,2.2 if ch!='#' else 1.8))
+for a in 'ABCDEFGHIJKLMNOPQRSTUVWXYZ':g(letter_of(a.lower()),'regional-'+a.lower(),*O('blue',rr(4.4,4.4,15.2,15.2,2.6),1.5),*word(a,12,12,1.3,0,1.8))
+for ch,n,a in(('↗️','up-right',-45),('↘️','down-right',45),('↙️','down-left',135),('↖️','up-left',-135)):g(ch,'arrow-'+n,F('blue',circ(12,12,8.6)),S(turn('M4 12L19.4 12',a),2.5),S(turn('M13.2 5.6L19.8 12L13.2 18.4',a),2.5))
+for ch,n,a in(('↔️','left-right',0),('↕️','up-down',90)):g(ch,'arrow-'+n,F('blue',circ(12,12,8.6)),S(turn('M3.4 12L20.6 12',a),2.4),S(turn('M15.6 6.8L20.8 12L15.6 17.2',a),2.4),S(turn('M8.4 6.8L3.2 12L8.4 17.2',a),2.4))
+hook=lambda p,w=2.4:S(p,w)
+returning=('M4.6 9.2L14.4 9.2C21.4 9.2 21.4 18.6 14.4 18.6L8.6 18.6','M9.4 4L4 9.2L9.4 14.4');rising=('M4 17.8C12 18.2 16.6 14.6 16.6 5.6','M11.2 9.8L16.6 4.2L21.4 9.8')
+g('↩️','arrow-back',F('blue',circ(12,12,8.6)),*map(hook,returning));g('↪️','arrow-forth',F('blue',circ(12,12,8.6)),*[hook(mirror(p)) for p in returning])
+g('⤴️','arrow-rising',F('blue',circ(12,12,8.6)),*map(hook,rising));g('⤵️','arrow-falling',F('blue',circ(12,12,8.6)),*[hook(points(p,lambda x,y:(x,24-y))) for p in rising])
+button('▶️','play',D('M8.4 6.6L17.4 12L8.4 17.4Z'));button('◀️','play-back',D('M15.6 6.6L6.6 12L15.6 17.4Z'))
+g('‼️','double-exclamation',F('rose',circ(12,12,8.8)),S('M8.4 5V13.8',2.7),D(circ(8.4,18.2,1.65)),S('M15.6 5V13.8',2.7),D(circ(15.6,18.2,1.65)))
+g('⁉️','exclamation-question',F('rose',circ(12,12,8.8)),S('M6.6 5V13.8',2.6),D(circ(6.6,18.2,1.6)),S('M11.4 8.8C11.4 4.2 18.8 4.4 18.8 8.8C18.8 11.6 15.2 11.6 15.2 14.4',2.4),D(circ(15.2,18.2,1.6)))
+g('〰️','wavy-dash',F('sand',circ(12,12,6.4)),S('M1.8 13.6C3.8 9 6.6 9 8.6 12C10.6 15 13.4 15 15.4 12C17.4 9 20.2 9 22.2 13.2',2.5))
+g('✳️','spoked-asterisk',*box('moss'),*[S(turn('M12 5.6L12 18.4',a),1.9) for a in(0,45,90,135)])
+g('✴️','eight-pointed-star',*box('Corange'),D(turn(joined(turn('M12 4.8L14.2 12L12 19.2L9.8 12Z',0),turn('M12 4.8L14.2 12L12 19.2L9.8 12Z',90),turn('M12 6.4L13.8 12L12 17.6L10.2 12Z',45),turn('M12 6.4L13.8 12L12 17.6L10.2 12Z',135)),0)))
+g('❇️','sparkle-button',*box('moss'),*[D(turn('M12 11L13 7.4L12 4.8L11 7.4Z',a)) for a in(0,90,180,270)],*[S(turn('M12 10.2L12 6.6',a),1.4) for a in(45,135,225,315)],S(circ(12,12,1.4),1.2))
+sealed=lambda ch,n,c,letter,s:g(ch,n,*O(c,circ(12,12,8.8)),*word(letter,12,12,s,0,1.9))
+sealed('©️','copyright','paper','C',1.3);sealed('®️','registered','paper','R',1.25)
+g('™️','trademark',F('slate',rr(1.8,5.4,20.4,12.4,4)),*word('TM',12,11.6,1.6,2.4,2.1))
+g('ℹ️','information',*box('blue'),D(circ(12,7.2,1.5)),S('M9.8 11.2L12.4 11.2L12.4 17.4',2.3),S('M9.4 17.6L15.2 17.6',2.1))
+for ch,n,c,r in(('◼️','black-medium','Cblack',5.8),('◻️','white-medium','Cwhite',5.8),('◾','black-medium-small','Cblack',4.6),('◽','white-medium-small','Cwhite',4.6),('▪️','black-small','Cblack',3.4),('▫️','white-small','Cwhite',3.4)):g(ch,n+'-square',*O(c,rr(12-r,12-r,2*r,2*r,1.2),1.5))
+g('♥️','suit-hearts',*O('Cred','M12 20.6C8 16.8 3.6 13.2 3.6 8.8C3.6 3.4 10 2.6 12 7.2C14 2.6 20.4 3.4 20.4 8.8C20.4 13.2 16 16.8 12 20.6Z'));g('♦️','suit-diamonds',*O('Cred','M12 2.6C13.8 6 16.4 9.2 19.4 12C16.4 14.8 13.8 18 12 21.4C10.2 18 7.6 14.8 4.6 12C7.6 9.2 10.2 6 12 2.6Z'))
+foot='M12 13.4C12.2 17 13 19.4 15.4 21.4L8.6 21.4C11 19.4 11.8 17 12 13.4Z'
+g('♠️','suit-spades',*O('Cblack',joined('M12 2.4C15.4 6.2 20.4 9 20.4 13.4C20.4 18.2 14.4 18.8 12 15.4C9.6 18.8 3.6 18.2 3.6 13.4C3.6 9 8.6 6.2 12 2.4Z',foot)));g('♣️','suit-clubs',*O('Cblack',joined(ell(12,7,4.2,4.2),ell(7.4,13.4,4.2,4.2),ell(16.6,13.4,4.2,4.2),ell(12,11.6,2.6,2.6),foot)))
+nod=lambda x,y:[*small_face(x,y,7.6),S(f'M{x-4.6} {y-1.6}C{x-4} {y-.4} {x-2.2} {y-.4} {x-1.6} {y-1.6}',1.5),S(f'M{x+1.6} {y-1.6}C{x+2.2} {y-.4} {x+4} {y-.4} {x+4.6} {y-1.6}',1.5),S(f'M{x-3.6} {y+2.6}C{x-2} {y+4.8} {x+2} {y+4.8} {x+3.6} {y+2.6}',1.6)]
+g('🙂‍↔️','shaking-head',*nod(12,9.4),S('M4.4 20.8L19.6 20.8',1.7),S('M7 18.4L4.2 20.8L7 23.2',1.6),S('M17 18.4L19.8 20.8L17 23.2',1.6))
+g('🙂‍↕️','nodding-head',*nod(8.8,12),S('M20.8 4.4L21 19.6',1.7),S('M18.4 7L20.8 4.2L23.2 7',1.6),S('M18.4 17L20.8 19.8L23.2 17',1.6))
+
+# --- flags
+from flags import F as FLAGS, JAPAN, PIRATE, RAINBOW, TRANS, flag, on_pole
+
+for code in FLAGS:
+    if len(code)==2:g(''.join(map(letter_of,code)),'flag-'+code,*flag(code))
+    else:g('🏴'+''.join(chr(0xe0000+ord(c)) for c in {'england':'gbeng','scotland':'gbsct','wales':'gbwls'}[code])+'\U000e007f','flag-'+code,*flag(code))
+crossed=lambda f:[*V('Cwhite',f('M7.6 3.6L1.4 5.8L4.8 15.2L11.2 13Z'),1.5),F('Cred',f(ell(5.7,9,2.2,2.2))),S(f('M7 2L14.2 22'),1.9)]
+g('🎌','crossed-flags',*crossed(mirror),*crossed(lambda p:p))
+for ch,name,parts in(('🏴','black',[('Cblack',FLAGS['jp'][0][1])]),('🏳️','white',[('Cwhite',FLAGS['jp'][0][1])]),('🏳️‍🌈','rainbow',RAINBOW),('🏳️‍⚧️','transgender',TRANS),('🏴‍☠️','pirate',PIRATE)):g(ch,'flag-'+name,*on_pole(parts))
+
 # Colours of the washes: light mode, dark mode
 PAL={
  'Cwhite':('#FFFDF7','#E6DCCB'),'Cbrown':('#A9774F','#8A5F3D'),'Cpatch':('#93887C','#120E0B'),'Cpale':('#FFFBF1','#9C8B73'),'Chair':('#9A6A48','#4D3323'),'Cpink':('#F2A9C4','#B4587F'),'Csky':('#A9DDE2','#3F8C96'),'Cblack':('#3B2F25','#120E0B'),
  'paper':('#FFFBF1','#5E554B'),'clay':('#EDA98B','#9A5139'),'rose':('#E99A8F','#A24A48'),'amber':('#F2CB73','#947026'),'moss':('#BFCF93','#617339'),
  'blue':('#B4CBE4','#476488'),'plum':('#DDBBD2','#774D6B'),'slate':('#CFC8BD','#635C55'),'sand':('#E2C49C','#7F613F'),
- 'Cred':('#DC6B5C','#C4574B'),'Corange':('#EE9E55','#CC7B35'),'Cyellow':('#F3D164','#C9A437'),'Cgreen':('#9DB765','#7E9A48'),'Cblue':('#7FA6D3','#5682B8'),'Cpurple':('#B78BC0','#92669D')}
+ 'Cred':('#DC6B5C','#C4574B'),'Corange':('#EE9E55','#CC7B35'),'Cyellow':('#F3D164','#C9A437'),'Cgreen':('#9DB765','#7E9A48'),'Cblue':('#7FA6D3','#5682B8'),'Cpurple':('#B78BC0','#92669D'),
+ 'tone1':('#F9E1CE','#B59580'),'tone2':('#EAC4A2','#9C7759'),'tone3':('#CB9B71','#80583A'),'tone4':('#A87752','#61412B'),'tone5':('#7F5640','#432B1F'),'Cnavy':('#5B78A8','#34507F'),'Cforest':('#6E9C64','#4A7344'),'Cmaroon':('#A04C55','#7E3440'),'Cteal':('#4FA3A5','#2F7F84'),
+ 'Clight':('#A6CDEB','#4B84B0'),'dark hair':('#5A4335','#251812')}
+# Colours that only have a name of their own, so that a skin tone can leave them alone or change them
+PAL|={'straw':PAL['sand'],'sand2':PAL['sand'],'Chair2':PAL['Chair'],'ashen':PAL['Cpale']}
+# What a skin tone puts in the place of the usual skin and hair
+TONES={'🏻':('tone1','Chair'),'🏼':('tone2','Chair'),'🏽':('tone3','Chair'),'🏾':('tone4','dark hair'),'🏿':('tone5','dark hair')}
+# Two people with a tone each are spelled as two people, and these are their drawings.
+PAIRS={'🧑❤🧑':'💑','🧑❤💋🧑':'💏','👩🤝👩':'👭','👩🤝👨':'👫','👨🤝👨':'👬','🫱🫲':'🤝',
+ '🧑🐰🧑':'👯','👨🐰👨':'👯‍♂️','👩🐰👩':'👯‍♀️','🧑🫯🧑':'🤼','👨🫯👨':'🤼‍♂️','👩🫯👩':'🤼‍♀️'}
+# Characters that notes also use as plain text. They are only drawn with the sign that asks for an emoji (U+FE0F) behind them.
+TEXT=set('0123456789#*↗↘↙↖↔↕↩↪⤴⤵▶◀‼⁉〰✳✴❇©®™ℹ◼◻▪▫♥♦♠♣')
+# Characters that never stand alone, but are part of joined emojis
+PARTS='\u20e3'+''.join(chr(0xe0000+ord(c)) for c in 'abcdefghijklmnopqrstuvwxyz')+'\U000e007f'

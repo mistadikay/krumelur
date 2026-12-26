@@ -1,6 +1,7 @@
 """Builds the colour font. Usage: python3 emoji/build_font.py OUTPUT.woff2"""
 import json
 import sys
+from multiprocessing import Pool
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
@@ -8,8 +9,9 @@ from fontTools.colorLib.builder import buildCOLR, buildCPAL
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 
-from drawings import G, PAL
+from drawings import G, PAIRS, PAL, PARTS, TEXT, TONES
 from outlines import build, rings
 
 ROOT = Path(__file__).parent.parent
@@ -32,24 +34,45 @@ def glyph(geometry):
     return pen.glyph()
 
 
-def check_joined(drawn, emoji_test):
-    """A joined emoji whose parts are all drawn would fall apart, so it needs a drawing too."""
-    singles = {c.replace(VS16, "") for c in drawn}
-    missing = []
+def listed(emoji_test):
+    """All emojis in Unicode's list, written the way phones and computers write them."""
     for line in Path(emoji_test).read_text(encoding="utf8").splitlines():
-        if "; fully-qualified" not in line:
-            continue
-        emoji = "".join(chr(int(x, 16)) for x in line.split(";")[0].split()).replace(VS16, "")
-        if ZWJ in emoji and emoji not in singles and all(part in singles for part in emoji.split(ZWJ)):
-            missing.append(emoji)
-    if missing:
-        sys.exit("Draw these joined emojis too: " + " ".join(missing))
+        if "; fully-qualified" in line or "; component" in line:
+            yield "".join(chr(int(x, 16)) for x in line.split(";")[0].split())
+
+
+def with_tone(emoji, drawn):
+    """The drawing an emoji with skin tones is made from, and the colours that change."""
+    tones = [c for c in emoji if c in TONES]
+    plain = "".join(c for c in emoji if c not in TONES).replace(VS16, "")
+    source = drawn.get(plain) or drawn.get(PAIRS.get(plain.replace(ZWJ, ""), "").replace(VS16, ""))
+    if not source:
+        return None
+    (skin, hair), (skin2, hair2) = TONES[tones[0]], TONES[tones[-1]]
+    return source, {"sand": skin, "ashen": skin, "Chair": hair, "sand2": skin2, "Chair2": hair2}
+
+
+def outlines_of(item):
+    return build(*item)
+
+
+def spelled(emoji, cmap, variants):
+    """The glyphs that a joined emoji is typed with, or nothing when it would need plain text."""
+    names, chars = [], list(emoji)
+    while chars:
+        c = chars.pop(0)
+        if ord(c) in variants:
+            if not chars or chars.pop(0) != VS16:
+                return None
+            names.append(variants[ord(c)])
+        else:
+            names.append(cmap[ord(c)])
+    return " ".join(names)
 
 
 def main(output):
     manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf8"))
     name, version = manifest["name"], manifest["version"]
-    check_joined(G, ROOT / "emoji/emoji-test.txt")
     titles = [title for title, _ in G.values()]
     if repeated := {t for t in titles if titles.count(t) > 1}:
         sys.exit("Give these drawings names of their own: " + ", ".join(sorted(repeated)))
@@ -57,28 +80,71 @@ def main(output):
     empty = TTGlyphPen(None).glyph
     order = [".notdef", "vs16", "zwj"]
     glyphs = {n: empty() for n in order}
+    # A character that no font has must stay visible as a box.
+    box = TTGlyphPen(None)
+    for corners in ([(150, 0), (150, 700), (650, 700), (650, 0)], [(200, 50), (600, 50), (600, 650), (200, 650)]):
+        box.moveTo(corners[0])
+        for corner in corners[1:]:
+            box.lineTo(corner)
+        box.closePath()
+    glyphs[".notdef"] = box.glyph()
     advance = {".notdef": ADVANCE, "vs16": 0, "zwj": 0}
-    cmap, layers, joined = {ord(VS16): "vs16", ord(ZWJ): "zwj"}, {}, []
+    # variants: characters that are only an emoji with VS16 behind them, and plain text without it
+    cmap, variants, layers, joined, shapes = {ord(VS16): "vs16", ord(ZWJ): "zwj"}, {}, {}, [], {}
 
-    def add(glyph_name, geometry):
+    def add(glyph_name, drawn, width=ADVANCE):
         order.append(glyph_name)
-        glyphs[glyph_name] = glyph(geometry)
-        advance[glyph_name] = ADVANCE
+        glyphs[glyph_name] = drawn
+        advance[glyph_name] = width
 
-    for emoji, (title, parts) in G.items():
-        washes, ink = build(title, parts)
-        base = "e_" + title.replace("-", "_")
-        if ZWJ in emoji:
+    def shape(geometry):
+        """The glyph with this outline. Emojis share the outlines they have in common."""
+        drawn = glyph(geometry)
+        key = (tuple(getattr(drawn, "coordinates", ())), tuple(getattr(drawn, "endPtsOfContours", ())))
+        if key not in shapes:
+            shapes[key] = f"s{len(shapes)}"
+            add(shapes[key], drawn)
+        return shapes[key]
+
+    def add_emoji(emoji, base, washes, ink):
+        layers[base] = [(wash, colours.index(colour)) for colour, wash in washes]
+        layers[base].append((ink, 0xFFFF))  # 0xFFFF is the colour of the text
+        pen = TTGlyphPen(glyphs)
+        pen.addComponent(ink, (1, 0, 0, 1, 0, 0))
+        add(base, pen.glyph())
+        single = emoji.replace(VS16, "")
+        if len(single) > 1:
             joined.append((emoji, base))
+        elif single in TEXT:
+            variants[ord(single)] = base
         else:
-            cmap[ord(emoji[0])] = base
-        layers[base] = []
-        for i, (colour, wash) in enumerate(washes):
-            add(f"{base}.{i}", wash)
-            layers[base].append((f"{base}.{i}", colours.index(colour)))
-        add(base + ".ink", ink)
-        layers[base].append((base + ".ink", 0xFFFF))  # 0xFFFF is the colour of the text
-        add(base, ink)
+            cmap[ord(single)] = base
+
+    for c in PARTS:
+        cmap[ord(c)] = f"part_{ord(c):x}"
+        add(cmap[ord(c)], empty(), 0)
+    drawn, washes_of = {e.replace(VS16, ""): e for e in G}, {}
+    with Pool() as pool:
+        outlines = pool.map(outlines_of, G.values(), chunksize=8)
+    for (emoji, (title, _)), (washes, ink) in zip(G.items(), outlines):
+        base = "e_" + title.replace("-", "_")
+        washes_of[emoji] = base, [(colour, shape(wash)) for colour, wash in washes], shape(ink)
+        add_emoji(emoji, *washes_of[emoji])
+    missing = []
+    for emoji in listed(ROOT / "emoji/emoji-test.txt"):
+        if emoji.replace(VS16, "") in drawn:
+            continue
+        toned = with_tone(emoji, drawn) if any(c in TONES for c in emoji) else None
+        if not toned:
+            missing.append(emoji)
+            continue
+        source, change = toned
+        base, washes, ink = washes_of[source]
+        tone_name = "".join(f"{ord(c):x}"[-1] for c in emoji if c in TONES)
+        spelling = "_two" if emoji.replace(VS16, "").count(ZWJ) > source.replace(VS16, "").count(ZWJ) else ""
+        add_emoji(emoji, f"{base}.{tone_name}{spelling}", [(change.get(c, c), wash) for c, wash in washes], ink)
+    if missing:
+        sys.exit("Draw these too, or they fall apart or look like the device's own: " + " ".join(missing))
 
     builder = FontBuilder(UNITS, isTTF=True)
     # A fixed date, so that the same drawings always give the same file.
@@ -107,10 +173,16 @@ def main(output):
     rgb = lambda h: tuple(int(h[i : i + 2], 16) / 255 for i in (1, 3, 5)) + (1,)
     font["COLR"] = buildCOLR(layers, version=0)
     font["CPAL"] = buildCPAL([[rgb(PAL[c][mode]) for c in colours] for mode in (0, 1)])
+    if variants:
+        table = CmapSubtable.newSubtable(14)
+        table.platformID, table.platEncID, table.language, table.cmap = 0, 5, 0xFF, {}
+        table.uvsDict = {ord(VS16): sorted(variants.items())}
+        font["cmap"].tables.append(table)
     rules = sorted(
-        f"sub {' '.join(cmap[ord(c)] for c in spelling)} by {base};"
+        f"sub {glyph_names} by {base};"
         for emoji, base in joined
         for spelling in {emoji, emoji.replace(VS16, "")}
+        if (glyph_names := spelled(spelling, cmap, variants))
     )
     if rules:
         addOpenTypeFeaturesFromString(font, "feature ccmp {" + "".join(rules) + "} ccmp;")
@@ -118,9 +190,9 @@ def main(output):
     font.save(Path(output).with_suffix(".ttf"))
     font.flavor = "woff2"
     font.save(output)
-    ranges = ",".join(f"U+{c:X}" for c in sorted(cmap))
+    ranges = ",".join(f"U+{c:X}" for c in sorted({*cmap, *variants}))
     Path(output).with_suffix(".json").write_text(json.dumps({"name": name, "ranges": ranges}))
-    print(f"{len(G)} emojis, {Path(output).stat().st_size} bytes")
+    print(f"{len(washes_of)} drawings, {len(layers)} emojis, {Path(output).stat().st_size} bytes")
 
 
 if __name__ == "__main__":

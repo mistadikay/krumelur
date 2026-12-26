@@ -37,7 +37,7 @@ Everything but the drawn emojis keeps your own fonts and line height.
 
 ## How it is made
 
-Every emoji is a few shapes on a 24 by 24 grid, in `emoji/drawings.py`. `emoji/outlines.py` gives the line its uneven edge, and `emoji/build_font.py` makes a color font with a light and a dark palette. The plugin puts that font in front of your theme's own. It has nothing but emojis, so letters and digits do not change.
+Every emoji is a few shapes on a 24 by 24 grid, in `emoji/drawings.py`, and the flags are in `emoji/flags.py`. Skin tones are the same drawings in other colors, so they add little to the size. `emoji/outlines.py` gives the line its uneven edge, and `emoji/build_font.py` makes a color font with a light and a dark palette. The plugin puts that font in front of your theme's own. It has nothing but emojis, so letters and digits do not change.
 
 ```sh
 pip install -r emoji/requirements.txt
@@ -53,7 +53,9 @@ python3 tools/sheet.py sheet.html   # a page to check the drawings by eye
 - One ink line and one or two washes, no more.
 - Look at it at 16 px first, in light and in dark. Dense drawings need thinner lines.
 - Keep what tells emojis apart. The Tasks plugin's signs for dates and priorities have to differ at a glance.
-- A joined emoji, such as ❤️‍🔥, falls apart when we have both of its parts but not the whole. The build stops and names it.
+- A joined emoji, such as ❤️‍🔥, falls apart when we have its parts but not the whole. The build stops and names every emoji in Unicode's list that is missing.
+- Paint skin with `sand` and hair with `Chair`, and nothing else with them: a skin tone changes both. The second person in a pair goes through `second`.
+- A character that notes also use as plain text, such as ↗ or a digit, goes in `TEXT`. The font then draws it only when it is typed as an emoji.
 
 ### Checking a batch
 
@@ -77,4 +79,4 @@ The list of emojis in `emoji/emoji-test.txt` comes from [Unicode](https://www.un
 
 ## License
 
-The code is under the [MIT license](LICENSE). The font and the drawings in `emoji/drawings.py` are under the [SIL Open Font License 1.1](emoji/OFL.txt).
+The code is under the [MIT license](LICENSE). The font and the drawings in `emoji/drawings.py` and `emoji/flags.py` are under the [SIL Open Font License 1.1](emoji/OFL.txt).
