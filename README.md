@@ -38,7 +38,7 @@ Everything but the drawn emojis keeps your own fonts and line height.
 
 ## How it is made
 
-Every emoji is a few shapes on a 24 by 24 grid, in `emoji/drawings.py`, and the flags are in `emoji/flags.py`. Skin tones are the same drawings in other colors, so they add little to the size. `emoji/outlines.py` gives the line its uneven edge, and `emoji/build_font.py` makes a color font with a light and a dark palette. The plugin puts that font in front of your theme's own. It has nothing but emojis, so letters and digits do not change.
+Every emoji is a few shapes on a 24 by 24 grid, in `emoji/drawings.py`, and the flags are in `emoji/flags.py`. Coats of arms, maps and script on flags are in `emoji/emblems.py`: simplified from the public-domain flags in [Google's collection](https://github.com/googlefonts/noto-emoji/tree/main/third_party/region-flags), and for Bolivia from [flag-icons](https://github.com/lipis/flag-icons). Skin tones are the same drawings in other colors, so they add little to the size. `emoji/outlines.py` gives the line its uneven edge, and `emoji/build_font.py` makes a color font with a light and a dark palette. The plugin puts that font in front of your theme's own. It has nothing but emojis, so letters and digits do not change.
 
 ```sh
 pip install -r emoji/requirements.txt
@@ -80,4 +80,4 @@ The list of emojis in `emoji/emoji-test.txt` comes from [Unicode](https://www.un
 
 ## License
 
-The code is under the [MIT license](LICENSE). The font and the drawings in `emoji/drawings.py` and `emoji/flags.py` are under the [SIL Open Font License 1.1](emoji/OFL.txt).
+The code is under the [MIT license](LICENSE). The font and the drawings in `emoji/drawings.py`, `emoji/flags.py` and `emoji/emblems.py` are under the [SIL Open Font License 1.1](emoji/OFL.txt).
