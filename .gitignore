@@ -1,5 +1,6 @@
 node_modules/
-/build/
 /main.js
 /styles.css
 __pycache__/
+/font/*.ttf
+/font/*.css

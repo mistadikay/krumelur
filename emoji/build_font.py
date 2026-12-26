@@ -1,4 +1,4 @@
-"""Builds the colour font. Usage: python3 emoji/build_font.py NAME OUTPUT.woff2 [emoji-test.txt]"""
+"""Builds the colour font. Usage: python3 emoji/build_font.py OUTPUT.woff2"""
 import json
 import sys
 from pathlib import Path
@@ -12,7 +12,9 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 from drawings import G, PAL
 from outlines import build, rings
 
+ROOT = Path(__file__).parent.parent
 UNITS, SCALE, ADVANCE, TOP = 1000, 1240 / 24, 1260, 945
+DATE = 3881088000  # 26 December 2026, in seconds since 1904
 VS16, ZWJ = "\ufe0f", "\u200d"
 
 
@@ -44,9 +46,10 @@ def check_joined(drawn, emoji_test):
         sys.exit("Draw these joined emojis too: " + " ".join(missing))
 
 
-def main(name, output, emoji_test=None):
-    if emoji_test:
-        check_joined(G, emoji_test)
+def main(output):
+    manifest = json.loads((ROOT / "manifest.json").read_text(encoding="utf8"))
+    name, version = manifest["name"], manifest["version"]
+    check_joined(G, ROOT / "emoji/emoji-test.txt")
     colours = list(PAL)
     empty = TTGlyphPen(None).glyph
     order = [".notdef", "vs16", "zwj"]
@@ -75,6 +78,10 @@ def main(name, output, emoji_test=None):
         add(base, ink)
 
     builder = FontBuilder(UNITS, isTTF=True)
+    # A fixed date, so that the same drawings always give the same file.
+    major, minor, patch = map(int, version.split("."))
+    builder.setupHead(unitsPerEm=UNITS, fontRevision=major + minor / 100 + patch / 1000, created=DATE, modified=DATE)
+    builder.font.recalcTimestamp = False
     builder.setupGlyphOrder(order)
     builder.setupCharacterMap(cmap)
     builder.setupGlyf(glyphs)
@@ -83,6 +90,10 @@ def main(name, output, emoji_test=None):
     builder.setupNameTable({
         "familyName": name,
         "styleName": "Regular",
+        "uniqueFontIdentifier": f"{name} {version}",
+        "fullName": name,
+        "version": f"Version {version}",
+        "psName": name,
         "copyright": "Copyright 2026 Denis Koltsov (https://github.com/mistadikay/krumelur)",
         "licenseDescription": "This Font Software is licensed under the SIL Open Font License, Version 1.1.",
         "licenseInfoURL": "https://openfontlicense.org",

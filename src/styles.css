@@ -1,7 +1,7 @@
 /*! Krumelur font: Copyright 2026 Denis Koltsov, SIL Open Font License 1.1, https://openfontlicense.org */
 @font-face {
   font-family: "FONT_NAME";
-  src: url("data:font/woff2;base64,FONT_DATA") format("woff2");
+  src: url("FONT_URL") format("woff2");
   unicode-range: FONT_RANGES;
 }
 

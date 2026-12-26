@@ -5,7 +5,7 @@
   "license": "MIT AND OFL-1.1",
   "type": "module",
   "scripts": {
-    "font": "python3 emoji/build_font.py \"Krumelur\" build/font.woff2 emoji/emoji-test.txt",
+    "font": "python3 emoji/build_font.py font/Krumelur.woff2",
     "build": "tsc --noEmit && node esbuild.config.mjs",
     "test": "node --test tests/*.test.ts"
   },

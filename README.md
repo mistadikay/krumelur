@@ -11,6 +11,28 @@ Krumelur is a font, and an Obsidian plugin that turns the font on. It works with
 - **Emojis that are not drawn yet** look the way they do on your device. That includes flags and skin tones.
 - **Nothing is downloaded.** The font is part of the plugin.
 
+## Use it in Obsidian
+
+Copy `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/mistadikay/krumelur/releases/latest) into the folder `.obsidian/plugins/krumelur` of your vault. Then reload Obsidian and turn on Krumelur under *Settings → Community plugins*.
+
+There is nothing to set up. It works well with [Vignette](https://github.com/mistadikay/vignette-theme), a theme that looks like paper.
+
+## Use the font on a web page
+
+`krumelur-font.zip` in the [latest release](https://github.com/mistadikay/krumelur/releases/latest) has the font as `.woff2` and `.ttf`, and a stylesheet that loads it. Put the stylesheet and the `.woff2` file next to each other, and name Krumelur before your own fonts:
+
+```html
+<link rel="stylesheet" href="Krumelur.css">
+<style>
+  body { font-family: "Krumelur", system-ui, sans-serif; }
+
+  /* deeper colors, for light text on a dark background */
+  .dark { font-palette: --krumelur-dark; }
+</style>
+```
+
+The stylesheet names the emojis that are drawn, so everything else keeps your own fonts and line height.
+
 ## How it is made
 
 `emoji/drawings.py` holds every drawing as a few shapes on a 24 by 24 grid. `emoji/outlines.py` gives the line its uneven edge, and `emoji/build_font.py` makes a color font with a light and a dark palette. The plugin puts that font in front of the ones your theme uses. The font has nothing but emojis, so letters and digits do not change.
@@ -18,7 +40,7 @@ Krumelur is a font, and an Obsidian plugin that turns the font on. It works with
 ```sh
 pip install -r emoji/requirements.txt
 npm install
-npm run font    # makes build/font.woff2 and build/font.ttf
+npm run font    # makes the font in font/, after a change to the drawings
 npm run build   # makes main.js and styles.css
 npm test
 python3 tools/sheet.py sheet.html   # a page to check the drawings by eye
@@ -43,6 +65,10 @@ Look at every new drawing at about 100 px and at 18 px, in light and in dark, ne
 - You need the name to know what it is at 18 px.
 
 When a check finds something, look at the older drawings for the same mistake.
+
+### Making a release
+
+Raise the version in `manifest.json`, run `npm run font`, and describe the version in `CHANGELOG.md`. When that reaches `main`, GitHub builds and publishes the release.
 
 The list of emojis in `emoji/emoji-test.txt` comes from [Unicode](https://www.unicode.org/license.txt).
 

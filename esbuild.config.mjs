@@ -10,9 +10,10 @@ await esbuild.build({
   outfile: "main.js",
 });
 
-const { name, ranges } = JSON.parse(readFileSync("build/font.json", "utf8"));
-const styles = readFileSync("src/styles.css", "utf8")
-  .replaceAll("FONT_NAME", name)
-  .replace("FONT_RANGES", ranges)
-  .replace("FONT_DATA", readFileSync("build/font.woff2", "base64"));
-writeFileSync("styles.css", styles);
+const { name, ranges } = JSON.parse(readFileSync("font/Krumelur.json", "utf8"));
+const template = readFileSync("src/styles.css", "utf8").replaceAll("FONT_NAME", name).replace("FONT_RANGES", ranges);
+const embedded = `data:font/woff2;base64,${readFileSync("font/Krumelur.woff2", "base64")}`;
+writeFileSync("styles.css", template.replace("FONT_URL", embedded));
+
+// The same without Obsidian's classes, for web pages that use the font on its own.
+writeFileSync("font/Krumelur.css", template.slice(0, template.indexOf(".theme-dark")).trimEnd().replace("FONT_URL", "Krumelur.woff2") + "\n");
