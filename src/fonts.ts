@@ -1,4 +1,4 @@
-export const FONT_NAME = "Emoji Set Draft";
+export const FONT_NAME = "Krumelur";
 
 /** Where Obsidian and themes keep the names of their fonts. */
 export const FONT_VARIABLES = [

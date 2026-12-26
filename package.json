@@ -1,10 +1,10 @@
 {
-  "name": "emoji-set-draft",
+  "name": "krumelur",
   "version": "0.1.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "font": "python3 emoji/build_font.py \"Emoji Set Draft\" build/font.woff2 emoji/emoji-test.txt",
+    "font": "python3 emoji/build_font.py \"Krumelur\" build/font.woff2 emoji/emoji-test.txt",
     "build": "tsc --noEmit && node esbuild.config.mjs",
     "test": "node --test tests/*.test.ts"
   },

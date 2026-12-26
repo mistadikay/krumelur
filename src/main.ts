@@ -6,7 +6,7 @@ import { FONT_NAME, FONT_VARIABLES, withEmojiFont } from "./fonts";
  * wherever Obsidian or the theme names a font. It only has emojis, so letters
  * and digits keep their own font.
  */
-export default class EmojiSetPlugin extends Plugin {
+export default class KrumelurPlugin extends Plugin {
   private windows = new Set<Window>();
 
   onload() {
