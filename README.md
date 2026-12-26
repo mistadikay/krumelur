@@ -13,7 +13,9 @@ Krumelur is a font, with a small Obsidian plugin that turns it on in your notes,
 
 ## Use it in Obsidian
 
-Put `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/mistadikay/krumelur/releases/latest) in `.obsidian/plugins/krumelur` in your vault. Reload Obsidian and turn on Krumelur under **Settings → Community plugins**. There is nothing to set up.
+Open **Settings → Community plugins → Browse**, search for [Krumelur](https://community.obsidian.md/plugins/krumelur), install it and turn it on. There is nothing to set up.
+
+Or do it by hand: put `main.js`, `manifest.json` and `styles.css` from the [latest release](https://github.com/mistadikay/krumelur/releases/latest) in `.obsidian/plugins/krumelur` in your vault, reload Obsidian and turn on Krumelur under **Community plugins**.
 
 If you would like paper to go with the ink, try [Vignette](https://github.com/mistadikay/vignette-theme), our theme for Obsidian.
 
