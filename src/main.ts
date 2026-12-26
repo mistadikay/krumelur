@@ -7,7 +7,7 @@ import { FONT_NAME, FONT_VARIABLES, withEmojiFont } from "./fonts";
  * and digits keep their own font.
  */
 export default class KrumelurPlugin extends Plugin {
-  private windows = new Set<Window>();
+  private windows = new Map<Window, MutationObserver>();
 
   onload() {
     this.add(window);
@@ -15,18 +15,30 @@ export default class KrumelurPlugin extends Plugin {
       this.app.workspace.iterateAllLeaves((leaf) => this.add(leaf.view.containerEl.win));
     });
     this.registerEvent(this.app.workspace.on("window-open", (_, win) => this.add(win)));
-    this.registerEvent(this.app.workspace.on("window-close", (_, win) => this.windows.delete(win)));
-    this.registerEvent(this.app.workspace.on("css-change", () => this.windows.forEach((win) => this.apply(win))));
+    this.registerEvent(this.app.workspace.on("window-close", (_, win) => this.remove(win)));
+    this.registerEvent(this.app.workspace.on("css-change", () => this.windows.forEach((_, win) => this.apply(win))));
   }
 
   onunload() {
-    this.windows.forEach((win) => this.clear(win));
+    this.windows.forEach((_, win) => {
+      this.clear(win);
+      this.remove(win);
+    });
   }
 
   private add(win: Window) {
     if (this.windows.has(win)) return;
-    this.windows.add(win);
+    // Themes can change fonts with a class on the body, and Style Settings puts
+    // its classes back only after css-change.
+    const observer = new MutationObserver(() => this.apply(win));
+    observer.observe(win.document.body, { attributes: true, attributeFilter: ["class"] });
+    this.windows.set(win, observer);
     this.apply(win);
+  }
+
+  private remove(win: Window) {
+    this.windows.get(win)?.disconnect();
+    this.windows.delete(win);
   }
 
   private apply(win: Window) {
