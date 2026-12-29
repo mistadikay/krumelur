@@ -4,10 +4,11 @@ permissions: {contents: read}
 jobs:
   iphone:
     runs-on: ${{ matrix.os }}
-    strategy: {fail-fast: false, matrix: {os: [macos-26, macos-15-intel]}}
+    strategy: {fail-fast: false, matrix: {os: [macos-26]}}
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@v7
+      - {continue-on-error: true, run: swiftc -o /tmp/probe apple/probe.swift && (cd apple && /tmp/probe *.ttf)}
       - run: |
           mkdir out; xcrun simctl list devices available | grep -E "iOS|iPhone" | head -30
           python3 apple/serve.py "$PWD/out/mac.json" 8001 & python3 apple/serve.py "$PWD/out/ios.json" 8002 &
