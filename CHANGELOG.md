@@ -1,5 +1,11 @@
 # Changes
 
+## 0.4.2
+
+- ⚠️, ❤️, ☀️ and more than a thousand others are drawn on the iPhone, on the iPad and in Safari, where they used to be Apple's.
+- 42 digits and signs, such as 1️⃣ and ↗️, still look like Apple's there. Drawing them would change the plain digits in your text too.
+- On a web page the font is now three `.woff2` files. Replace the stylesheet together with them.
+
 ## 0.4.1
 
 Every flag is redrawn from a reference, because 0.4.0 had some of them wrong.
