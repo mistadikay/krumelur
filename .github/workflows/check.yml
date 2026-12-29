@@ -28,7 +28,7 @@ jobs:
       - name: Pack the font with its license
         run: |
           mkdir krumelur-font
-          cp font/Krumelur.{css,ttf,woff2} emoji/OFL.txt krumelur-font/
+          cp font/Krumelur.{css,ttf} font/*.woff2 emoji/OFL.txt krumelur-font/
           zip -r krumelur-font.zip krumelur-font
       - uses: actions/upload-artifact@v7
         with:

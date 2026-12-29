@@ -5,10 +5,12 @@ from multiprocessing import Pool
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
+from fontTools import subset
 from fontTools.colorLib.builder import buildCOLR, buildCPAL
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
+from fontTools.ttLib import TTFont
 from fontTools.ttLib.tables._c_m_a_p import CmapSubtable
 
 from drawings import G, PAIRS, PAL, PARTS, TEXT, TONES
@@ -17,7 +19,7 @@ from outlines import build, rings
 ROOT = Path(__file__).parent.parent
 UNITS, SCALE, ADVANCE, TOP = 1000, 1240 / 24, 1260, 945
 DATE = 3881088000  # 26 December 2026, in seconds since 1904
-VS16, ZWJ = "\ufe0f", "\u200d"
+VS16, ZWJ, KEY = "\ufe0f", "\u200d", "\u20e3"
 
 
 def glyph(geometry):
@@ -68,6 +70,51 @@ def spelled(emoji, cmap, variants):
         else:
             names.append(cmap[ord(c)])
     return " ".join(names)
+
+
+def vs16_table(variants):
+    """The characters that a font only draws with VS16 behind them."""
+    table = CmapSubtable.newSubtable(14)
+    table.platformID, table.platEncID, table.language, table.cmap = 0, 5, 0xFF, {}
+    table.uvsDict = {ord(VS16): sorted(variants.items())}
+    return table
+
+
+def web_fonts(whole, output, cmap, variants):
+    """Saves the font in parts for the web, and gives the characters of each part.
+
+    Safari, and every browser on an iPhone, skips all emojis with VS16 in a font that has a table for
+    VS16. So the signs that need that table are in a small font of their own.
+    """
+    joiners = {ord(VS16), ord(ZWJ)}
+    # An emoji joined with a sign, such as 🙂‍↔️, has to be in the font of the signs as a whole.
+    # Safari would skip it there, so it gets a font with those emojis and without the table.
+    with_sign = [e for e in G if ord(e[0]) in cmap and any(ord(c) in variants for c in e[1:])]
+    joined = {ord(e[0]) for e in with_sign}
+    signs = {*variants, ord(KEY)} | joined
+    # each part: the characters it is used for, and the ones it holds
+    parts = {
+        "": ({*cmap} - signs | joiners, None),
+        "-signs": (signs | joiners, signs | joiners),
+        "-safari": (joined | joiners, {ord(c) for e in with_sign for c in e}),
+    }
+    options = subset.Options(layout_features=["ccmp"], notdef_outline=True)
+    for suffix, (_, chars) in parts.items():
+        font = TTFont(whole)
+        tables = font["cmap"].tables = [t for t in font["cmap"].tables if t.format != 14]
+        if chars:
+            for table in tables:
+                table.cmap.update({c: g for c, g in variants.items() if table.format == 12 or c <= 0xFFFF})
+            subsetter = subset.Subsetter(options)
+            subsetter.populate(unicodes=chars)
+            subsetter.subset(font)
+        if suffix == "-signs":
+            for table in font["cmap"].tables:
+                table.cmap = {c: g for c, g in table.cmap.items() if c not in variants}
+            font["cmap"].tables.append(vs16_table(variants))
+        font.flavor = "woff2"
+        font.save(output.with_name(f"{output.stem}{suffix}.woff2"))
+    return {suffix: ",".join(f"U+{c:X}" for c in sorted(used)) for suffix, (used, _) in parts.items()}
 
 
 def main(output):
@@ -173,11 +220,7 @@ def main(output):
     rgb = lambda h: tuple(int(h[i : i + 2], 16) / 255 for i in (1, 3, 5)) + (1,)
     font["COLR"] = buildCOLR(layers, version=0)
     font["CPAL"] = buildCPAL([[rgb(PAL[c][mode]) for c in colours] for mode in (0, 1)])
-    if variants:
-        table = CmapSubtable.newSubtable(14)
-        table.platformID, table.platEncID, table.language, table.cmap = 0, 5, 0xFF, {}
-        table.uvsDict = {ord(VS16): sorted(variants.items())}
-        font["cmap"].tables.append(table)
+    font["cmap"].tables.append(vs16_table(variants))
     rules = sorted(
         f"sub {glyph_names} by {base};"
         for emoji, base in joined
@@ -186,13 +229,14 @@ def main(output):
     )
     if rules:
         addOpenTypeFeaturesFromString(font, "feature ccmp {" + "".join(rules) + "} ccmp;")
-    Path(output).parent.mkdir(parents=True, exist_ok=True)
-    font.save(Path(output).with_suffix(".ttf"))
-    font.flavor = "woff2"
-    font.save(output)
-    ranges = ",".join(f"U+{c:X}" for c in sorted({*cmap, *variants}))
-    Path(output).with_suffix(".json").write_text(json.dumps({"name": name, "ranges": ranges}))
-    print(f"{len(washes_of)} drawings, {len(layers)} emojis, {Path(output).stat().st_size} bytes")
+    output = Path(output)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    whole = output.with_suffix(".ttf")
+    font.save(whole)
+    ranges = web_fonts(whole, output, cmap, variants)
+    output.with_suffix(".json").write_text(json.dumps({"name": name, "ranges": ranges}))
+    size = sum(file.stat().st_size for file in output.parent.glob("*.woff2"))
+    print(f"{len(washes_of)} drawings, {len(layers)} emojis, {size} bytes")
 
 
 if __name__ == "__main__":

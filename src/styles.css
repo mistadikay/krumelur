@@ -5,6 +5,22 @@
   unicode-range: FONT_RANGES;
 }
 
+/* Digits and signs, only when they are typed as an emoji. */
+@font-face {
+  font-family: "FONT_NAME";
+  src: url("FONT_URL-signs") format("woff2");
+  unicode-range: FONT_RANGES-signs;
+}
+
+/* Safari and the iPhone skip a face joined with an arrow in the font above. */
+@supports (font: -apple-system-body) {
+  @font-face {
+    font-family: "FONT_NAME";
+    src: url("FONT_URL-safari") format("woff2");
+    unicode-range: FONT_RANGES-safari;
+  }
+}
+
 @font-palette-values --krumelur-dark {
   font-family: "FONT_NAME";
   base-palette: 1;

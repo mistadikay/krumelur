@@ -9,7 +9,7 @@ Krumelur is a font, with a small Obsidian plugin that turns it on in your notes,
 - **Your notes stay as they are.** Only the look of an emoji changes. Search, copy and paste work as before.
 - **The line follows your text**, in light and dark, in links and headings.
 - **The set is complete**: all 3,963 emojis in Unicode's list, every flag and skin tone included.
-- **Plain text stays plain.** A 1, a # or a ↗ is only drawn when it is typed as an emoji, such as 1️⃣ or ↗️.
+- **Plain text stays plain.** A 1, a # or a ↗ is only drawn when it is typed as an emoji, such as 1️⃣ or ↗️. On an iPhone, on an iPad and in Safari these 42 digits and signs keep the look of the device.
 - **Nothing is downloaded.** The font is part of the plugin.
 
 ## Use it in Obsidian
@@ -22,7 +22,7 @@ If you would like paper to go with the ink, try [Vignette](https://github.com/mi
 
 ## Use the font on a web page
 
-`krumelur-font.zip` in the [latest release](https://github.com/mistadikay/krumelur/releases/latest) has the font as `.woff2` and `.ttf`, and a stylesheet that loads it. Keep the stylesheet next to the `.woff2` file, and name Krumelur before your own fonts:
+`krumelur-font.zip` in the [latest release](https://github.com/mistadikay/krumelur/releases/latest) has the font as `.woff2` and `.ttf`, and a stylesheet that loads it. Keep the stylesheet next to the `.woff2` files, and name Krumelur before your own fonts:
 
 ```html
 <link rel="stylesheet" href="Krumelur.css">
@@ -56,7 +56,7 @@ python3 tools/sheet.py sheet.html   # a page to check the drawings by eye
 - Keep what tells emojis apart. The Tasks plugin's signs for dates and priorities have to differ at a glance.
 - A joined emoji, such as ❤️‍🔥, falls apart when we have its parts but not the whole. The build stops and names every emoji in Unicode's list that is missing.
 - Paint skin with `sand` and hair with `Chair`, and nothing else with them: a skin tone changes both. The second person in a pair goes through `second`.
-- A character that notes also use as plain text, such as ↗ or a digit, goes in `TEXT`. The font then draws it only when it is typed as an emoji.
+- A character that notes also use as plain text, such as ↗ or a digit, goes in `TEXT`. The font then draws it only when it is typed as an emoji. This takes a table in the font, and Safari skips every emoji with the invisible U+FE0F, such as ⚠️, in a font that has one. So these signs are in `Krumelur-signs.woff2`, and `Krumelur.woff2` must never get that table.
 
 ### Checking a batch
 
