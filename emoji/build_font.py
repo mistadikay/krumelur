@@ -100,7 +100,7 @@ def web_fonts(whole, output, cmap, variants):
     }
     options = subset.Options(layout_features=["ccmp"], notdef_outline=True)
     for suffix, (_, chars) in parts.items():
-        font = TTFont(whole)
+        font = TTFont(whole, recalcTimestamp=False)
         tables = font["cmap"].tables = [t for t in font["cmap"].tables if t.format != 14]
         if chars:
             for table in tables:
