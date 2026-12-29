@@ -2,13 +2,12 @@ name: iPhone check
 on: {push: {branches: [iphone-check]}}
 permissions: {contents: read}
 jobs:
-  iphone:
+  mac:
     runs-on: ${{ matrix.os }}
     strategy: {fail-fast: false, matrix: {os: [macos-26-intel, macos-15-intel]}}
-    timeout-minutes: 25
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
-      - {continue-on-error: true, run: swiftc -o /tmp/probe apple/probe.swift && (cd apple && /tmp/probe *.ttf)}
       - run: |
           mkdir out; python3 apple/serve.py "$PWD/out/mac.json" 8001 &
           sleep 2; open -a Safari http://localhost:8001/
@@ -18,3 +17,21 @@ jobs:
       - if: always()
         uses: actions/upload-artifact@v7
         with: {name: "out-${{ matrix.os }}", path: out}
+  ios:
+    runs-on: ${{ matrix.os }}
+    strategy: {fail-fast: false, matrix: {os: [macos-26, macos-26-intel]}}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          mkdir out; python3 apple/serve.py "$PWD/out/ios.json" 8002 &
+          xcrun simctl list devices available | grep -E "iOS|iPhone" | head -30
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPhone' in x['name']][-1])")
+          xcrun simctl boot $id; xcrun simctl bootstatus $id -b | tail -2
+          sleep 30; for i in 1 2 3 4 5 6 7 8; do xcrun simctl openurl $id http://localhost:8002/ && break; sleep 20; done
+          for i in $(seq 150); do [ -f out/ios.json ] && break; sleep 4; done
+          xcrun simctl io $id screenshot out/ios.png || true
+          python3 apple/show.py out/ios.json
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: {name: "ios-${{ matrix.os }}", path: out}
