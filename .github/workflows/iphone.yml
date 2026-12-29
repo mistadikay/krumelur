@@ -1,0 +1,22 @@
+name: iPhone check
+on: {push: {branches: [iphone-check]}}
+permissions: {contents: read}
+jobs:
+  iphone:
+    runs-on: macos-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          mkdir out; xcrun simctl list devices available | grep -E "iOS|iPhone" | head -30
+          python3 apple/serve.py "$PWD/out/mac.json" 8001 & python3 apple/serve.py "$PWD/out/ios.json" 8002 &
+          open -a Safari http://localhost:8001/ || true
+          id=$(xcrun simctl list devices available -j | python3 -c "import json,sys;d=json.load(sys.stdin)['devices'];print([x['udid'] for k in sorted(d) if 'iOS' in k for x in d[k] if 'iPhone' in x['name']][-1])")
+          xcrun simctl boot $id; xcrun simctl bootstatus $id -b | tail -2
+          xcrun simctl openurl $id http://localhost:8002/
+          for i in $(seq 60); do [ -f out/ios.json ] && [ -f out/mac.json ] && break; sleep 5; done
+          xcrun simctl io $id screenshot out/ios.png || true; screencapture -x out/mac.png || true
+          for f in out/*.json; do python3 apple/show.py $f; done
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with: {name: out, path: out}
