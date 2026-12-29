@@ -2,15 +2,15 @@
 @font-face{font-family:K-glyph;src:url(glyph.woff2)}@font-face{font-family:K-no14;src:url(no14.woff2)}@font-face{font-family:K-nofe;src:url(nofe.woff2)}@font-face{font-family:K-meta;src:url(meta.woff2)}@font-face{font-family:K-digits;src:url(digits.woff2)}@font-face{font-family:K-sbix;src:url(sbix.woff2)}@font-face{font-family:K-all;src:url(all.woff2)}
 body{font:20px/1.2 -apple-system;margin:8px;background:#fff}p{margin:4px 0}small{font-size:12px}</style>
 <body><div id=o></div><script>
-const V=['glyph','no14','nofe','meta','digits','sbix','all'],T='⚠️ ❤️ ☀️ ✏️ 🌶️ 🏳️‍🌈 ❤️‍🔥 1️⃣ ↗️ 👍🏽 🇸🇪 👩‍❤️‍👨 🏴‍☠️ | 1 2# ↗ © ⚠';
-o.innerHTML=V.map(v=>`<p style="font-family:K-${v},-apple-system"><small>${v}</small><br>${T}</p>`).join('')+`<p><small>none</small><br>${T}</p><p style="font-family:K-glyph,-apple-system;font-variant-emoji:emoji"><small>glyph, font-variant-emoji</small><br>${T}</p>`;
+const F=v=>v=='stack'?'K-no14,K-glyph':'K-'+v,V=['glyph','no14','nofe','meta','digits','sbix','all','stack'],T='⚠️ ❤️ ☀️ ✏️ 🌶️ 🏳️‍🌈 ❤️‍🔥 1️⃣ ↗️ 👍🏽 🇸🇪 👩‍❤️‍👨 🏴‍☠️ | 1 2# ↗ © ⚠';
+o.innerHTML=V.map(v=>`<p style="font-family:${F(v)},-apple-system"><small>${v}</small><br>${T}</p>`).join('')+`<p><small>none</small><br>${T}</p><p style="font-family:K-glyph,-apple-system;font-variant-emoji:emoji"><small>glyph, font-variant-emoji</small><br>${T}</p>`;
 const c=document.createElement('canvas');c.width=90;c.height=48;const x=c.getContext('2d',{willReadFrequently:true});
 const draw=(t,f)=>{x.clearRect(0,0,90,48);x.font='32px '+f;x.fillStyle='#000';x.fillText(t,2,36);const d=x.getImageData(0,0,90,48).data;let h=0;for(let i=0;i<d.length;i++)h=(h*31+d[i])|0;return h+'/'+x.measureText(t).width.toFixed(2)};
 (async()=>{try{const E=await(await fetch('some.json')).json();
-await Promise.all(V.map(v=>document.fonts.load('32px K-'+v,'⚠1')));await document.fonts.ready;
+await Promise.all(V.filter(v=>v!='stack').map(v=>document.fonts.load('32px K-'+v,'⚠')));await document.fonts.ready;
 const P=[...'0123456789#*↗↘↙↖↔↕↩↪⤴⤵▶◀‼⁉〰✳✴❇©®™ℹ◼◻▪▫♥♦♠♣⚠❤☀aé'].flatMap(q=>[q,q+'\ufe0e']);
 const r={ua:navigator.userAgent,fve:CSS.supports('font-variant-emoji','emoji')};const base=E.map(e=>draw(e,'-apple-system'));
-for(const v of V){const g=E.map(e=>draw(e,`K-${v},-apple-system`));
- r[v]={apple:E.filter((e,i)=>g[i]==base[i]),wide:E.filter((e,i)=>Math.abs(parseFloat(g[i].split('/')[1])-40.32)>.5&&g[i]!=base[i]).map(e=>e+' '+(0)),plainChanged:P.filter(q=>draw(q,`K-${v},-apple-system`)!=draw(q,'-apple-system')).map(q=>JSON.stringify(q)+[...q].map(z=>z.codePointAt(0).toString(16)))}}
+for(const v of V){const g=E.map(e=>draw(e,F(v)+',-apple-system'));
+ r[v]={apple:E.filter((e,i)=>g[i]==base[i]),wide:E.filter((e,i)=>Math.abs(parseFloat(g[i].split('/')[1])-40.32)>.5&&g[i]!=base[i]).map(e=>e+' '+(0)),plainChanged:P.filter(q=>draw(q,F(v)+',-apple-system')!=draw(q,'-apple-system')).map(q=>JSON.stringify(q)+[...q].map(z=>z.codePointAt(0).toString(16)))}}
 await fetch('/done',{method:'POST',body:JSON.stringify(r)})}catch(e){await fetch('/done',{method:'POST',body:JSON.stringify({error:String(e)})})}})()
 </script>
